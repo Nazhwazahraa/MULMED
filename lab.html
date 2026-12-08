@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Virtual - Dapur Kimia</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        /* CSS KHUSUS HALAMAN LAB */
+        .tab-container { display: flex; gap: 15px; margin-bottom: 30px; justify-content: center; }
+        .tab-btn {
+            background: rgba(255,255,255,0.6); border: 2px solid var(--purple-border);
+            padding: 12px 40px; border-radius: 15px; font-weight: 800; font-size: 16px;
+            color: var(--text-light); cursor: pointer; transition: 0.3s; font-family: 'Nunito';
+        }
+        .tab-btn.active {
+            background: var(--primary-blue); color: white; border-color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(156, 180, 217, 0.4);
+        }
+        /* Styling untuk tombol yang terkunci (disabled) */
+        .tab-btn:disabled {
+            background: #E0E0E0; color: #A0A0A0; border-color: #D1D1D1;
+            cursor: not-allowed; box-shadow: none; transform: none;
+        }
+
+        /* Grid Layout Lab */
+        .lab-grid { display: grid; grid-template-columns: 280px 1fr 300px; gap: 25px; }
+
+        /* Kolom 1: Bahan */
+        .grid-bahan { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn-bahan {
+            background: white; border: 2px solid var(--border-color, #E0E0E0);
+            border-radius: 18px; padding: 15px 5px; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center;
+            transition: all 0.2s; font-family: 'Nunito';
+        }
+        .btn-bahan:hover { transform: translateY(-5px); box-shadow: var(--shadow-soft); border-color: var(--primary-blue); }
+        .btn-bahan .emoji { font-size: 32px; margin-bottom: 8px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1)); }
+        .btn-bahan .nama { font-weight: 800; font-size: 13px; color: var(--text-dark); margin-bottom: 4px; }
+        .btn-bahan .tag { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 10px; }
+
+        /* Kolom 2: Gelas */
+        .gelas-area {
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; padding: 40px 20px;
+            background: radial-gradient(circle, #F4F1FE 0%, var(--bg-card) 70%);
+            border-radius: 24px; border: 2px dashed var(--purple-border);
+            position: relative;
+        }
+        .gelas-3d {
+            width: 180px; height: 240px; border: 6px solid #9CB4D9; border-top: none;
+            border-radius: 0 0 30px 30px; position: relative; background: rgba(255, 255, 255, 0.4);
+            box-shadow: inset 10px 0 20px rgba(255,255,255,0.8), inset -10px 0 20px rgba(0,0,0,0.05), 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden; z-index: 10;
+        }
+        .gelas-3d::before {
+            content: ''; position: absolute; top: -4px; left: -6px; width: 180px; height: 12px;
+            border: 6px solid #9CB4D9; border-radius: 50%; background: transparent;
+            box-sizing: content-box; z-index: 11;
+        }
+        .isi-cairan {
+            position: absolute; bottom: 0; width: 100%; height: 0%;
+            background: transparent; transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0 0 20px 20px;
+        }
+        .isi-cairan::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 10px;
+            background: rgba(255,255,255,0.3); border-radius: 50%;
+        }
+
+        /* Tombol Alat Uji */
+        .alat-grid { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 25px; }
+        .btn-alat {
+            background: white; border: 2px solid var(--purple-border);
+            padding: 12px 15px; border-radius: 15px; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center;
+            font-family: 'Nunito'; font-weight: 700; font-size: 12px; color: var(--text-dark);
+            transition: 0.2s; width: 85px;
+        }
+        .btn-alat:hover { background: #F0F4F8; border-color: var(--primary-blue); transform: scale(1.05); }
+        .btn-alat span { font-size: 22px; margin-bottom: 5px; }
+
+        /* Kolom 3: Misi & Hasil */
+        .misi-box {
+            background: linear-gradient(135deg, #FFF9E6 0%, #FFF3E0 100%);
+            border: 2px solid #FFE082; padding: 15px; border-radius: 15px;
+            color: #D84315; font-weight: 800; font-size: 14px; margin-bottom: 20px;
+            transition: 0.3s;
+        }
+        
+        /* Slider pH */
+        .ph-slider-container { margin-top: 20px; text-align: center; }
+        .ph-slider-container input[type=range] {
+            -webkit-appearance: none; width: 80%; height: 12px; border-radius: 10px;
+            background: linear-gradient(to right, #FF5252 0%, #FFD740 50%, #448AFF 100%);
+            outline: none; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .ph-slider-container input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+            background: white; border: 3px solid #4A4A4A; cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="lab-bg"></div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659935.png" alt="Maskot Labu" class="maskot">
+
+    <header class="nav-header">
+        <div style="font-weight: 900; font-size: 22px; color: var(--primary-blue);">🧪 Dapur Kimia</div>
+        <nav class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html">Materi</a>
+            <a href="lab.html" class="active">Lab</a>
+            <a href="refleksi.html">Refleksi</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Tabs: Eksplorasi & Tantangan (B) -->
+        <div class="tab-container">
+            <button id="tab-eksplorasi" class="tab-btn active" onclick="switchMode('eksplorasi')">A. Eksplorasi</button>
+            <!-- Tombol Tantangan defaultnya disabled (terkunci) -->
+            <button id="tab-tantangan" class="tab-btn" onclick="switchMode('tantangan')" disabled>B. Tantangan 🔒</button>
+        </div>
+
+        <!-- ================= MODE A: EKSPLORASI ================= -->
+        <div id="mode-eksplorasi" class="lab-grid">
+            <div class="card">
+                <h3 style="color: var(--primary-blue); margin-top: 0; font-size: 18px;">🧪 Bahan</h3>
+                <div id="grid-bahan" class="grid-bahan"></div>
+            </div>
+
+            <div class="card gelas-area">
+                <h4 style="color: var(--text-light); margin: 0 0 20px 0; font-size: 14px;">Gelas Kimia</h4>
+                <div class="gelas-3d">
+                    <div id="isi-cairan" class="isi-cairan"></div>
+                </div>
+                <p id="teks-info" style="font-size: 14px; color: var(--text-dark); font-weight: 600; margin: 20px 0 10px 0; min-height: 40px; text-align: center;">
+                    Gelas kosong.<br><span style="font-size: 12px; color: var(--text-light); font-weight: 400;">Silakan pilih bahan di sebelah kiri.</span>
+                </p>
+                <div style="width: 100%; text-align: center; margin-bottom: 10px;">
+                    <label style="font-size: 12px; font-weight: 800; color: var(--text-light);">Konsentrasi (M): <span id="val-konsentrasi" style="color: var(--primary-blue);">0.5</span></label>
+                    <input type="range" id="slider-konsentrasi" min="0.1" max="2.0" step="0.1" value="0.5" style="width: 70%;" oninput="updateKonsentrasi(this.value)">
+                </div>
+                <div class="alat-grid">
+                    <button class="btn-alat" onclick="ujiAlat('lakmus_merah')"><span>🔴</span>Lakmus Merah</button>
+                    <button class="btn-alat" onclick="ujiAlat('lakmus_biru')"><span>🔵</span>Lakmus Biru</button>
+                    <button class="btn-alat" onclick="ujiAlat('ph_meter')"><span>📟</span>pH Meter</button>
+                    <button class="btn-alat" onclick="ujiAlat('zoom_molekul')"><span>🔬</span>Zoom Molekul</button>
+                </div>
+                <button onclick="bersihkanGelas()" style="margin-top: 20px; padding: 10px 25px; border-radius: 15px; border: 2px solid #FFCDD2; background: #FFEBEE; color: #D32F2F; font-weight: 800; cursor: pointer; font-family: 'Nunito';">
+                    🧼 Bersihkan Gelas
+                </button>
+                <div class="ph-slider-container">
+                    <input type="range" id="slider-ph" min="0" max="14" value="7" disabled>
+                    <div style="display: flex; justify-content: space-between; width: 80%; margin: 5px auto 0 auto; font-size: 11px; font-weight: 800; color: var(--text-light);">
+                        <span>0 (Asam)</span><span>7 (Netral)</span><span>14 (Basa)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Kanan: Misi & Hasil -->
+            <div class="card">
+                <h3 style="color: var(--primary-blue); margin-top: 0; font-size: 18px;">🎯 Misi & Hasil</h3>
+                
+                <div id="misi-aktif-box" class="misi-box">
+                    Memuat misi...
+                </div>
+                
+                <div style="font-size: 14px; font-weight: 800; margin-bottom: 15px; color: var(--text-dark);">
+                    ⭐ Skor: <span id="skor-misi-dinamis" style="color: #FF9800; font-size: 18px;">0</span>
+                </div>
+
+                <hr style="border: 1px dashed var(--purple-border); margin: 20px 0;">
+                
+                <h4 style="color: var(--text-light); font-size: 14px; margin-top: 0;">📊 Hasil Uji</h4>
+                <div id="kotak-hasil" style="background: rgba(156, 180, 217, 0.1); padding: 15px; border-radius: 15px; min-height: 80px; font-size: 13px; line-height: 1.5; color: var(--text-dark);">
+                    <p style="color: var(--text-light); font-style: italic; margin: 0;">Belum ada pengujian...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= MODE B: TANTANGAN ================= -->
+        <div id="mode-tantangan" class="card" style="display: none; padding: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary-blue); margin: 0;">🏆 Tantangan Interaktif</h2>
+                <div style="font-size: 18px; font-weight: 800; color: var(--primary-blue);">Skor: <span id="skor-tantangan">0</span></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 14px; font-weight: bold; margin-bottom: 10px;">
+                <span>Soal <span id="nomor-soal">1</span> / 5</span>
+                <span style="color: #EF476F;">⏳ <span id="timer-tantangan">20</span>s</span>
+            </div>
+            <div style="width: 100%; height: 10px; background: #E0E0E0; border-radius: 10px; margin-bottom: 25px; overflow: hidden;">
+                <div id="progress-bar" style="width: 10%; height: 100%; background: var(--success); transition: width 0.3s;"></div>
+            </div>
+            <div id="konten-tantangan"></div>
+        </div>
+    </div>
+
+    <!-- Canvas untuk Confetti -->
+    <canvas id="confetti-canvas" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999;"></canvas>
+
+    <!-- PENTING: URUTAN SCRIPT -->
+    <script src="js/lab.js"></script>
+    <script src="js/tantangan.js"></script>
+</body>
+</html>

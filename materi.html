@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi - Dapur Kimia</title>
+    <link rel="stylesheet" href="css/global.css">
+    <style>
+        /* =========================================
+           CSS KHUSUS HALAMAN MATERI & VISUALISASI
+           ========================================= */
+        .tujuan-list { list-style: none; padding: 0; margin: 0; }
+        .tujuan-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; font-size: 16px; line-height: 1.5; font-weight: 600; }
+        .tujuan-list li .check-icon { color: var(--success); font-size: 20px; font-weight: 900; margin-top: 2px; }
+
+        /* Accordion */
+        .accordion-item { border: 2px solid var(--purple-border); border-radius: 15px; margin-bottom: 15px; background: var(--bg-card); overflow: hidden; }
+        .accordion-header { padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; color: var(--text-main); transition: background 0.3s; }
+        .accordion-header:hover { background: rgba(142, 148, 242, 0.05); }
+        .accordion-header .arrow { font-size: 12px; transition: transform 0.3s; color: var(--text-muted); }
+        .accordion-item.active .arrow { transform: rotate(90deg); }
+        .accordion-item.active .accordion-header { color: var(--primary); border-bottom: 2px dashed var(--purple-border); }
+        
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out, padding 0.4s ease; padding: 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+        .accordion-item.active .accordion-content { max-height: 5000px; padding: 20px; }
+        
+        /* Styling Konten Dalam Accordion */
+        .acc-subjudul { color: var(--primary-blue); font-weight: 800; font-size: 16px; margin: 20px 0 10px 0; border-bottom: 1px dashed var(--purple-border); padding-bottom: 5px; }
+        .acc-list { padding-left: 20px; margin-bottom: 15px; }
+        .acc-list li { margin-bottom: 8px; }
+        .acc-box { background: rgba(156, 180, 217, 0.1); padding: 15px; border-radius: 12px; border-left: 4px solid var(--primary-blue); margin: 15px 0; color: var(--text-dark); }
+        .acc-rumus { display: block; text-align: center; font-family: monospace; font-size: 18px; font-weight: bold; background: rgba(0,0,0,0.05); padding: 10px; border-radius: 10px; margin: 10px 0; color: var(--text-dark); }
+
+        /* Tabel Umum */
+        .acc-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px; }
+        .acc-table th, .acc-table td { padding: 10px; border: 1px solid var(--purple-border); text-align: left; }
+        .acc-table th { background: rgba(142, 148, 242, 0.1); font-weight: 800; color: var(--primary-blue); }
+
+        /* =========================================
+           VISUALISASI BARU (WARNA, LAKMUS, FOTO)
+           ========================================= */
+        
+        /* 1. Skala Warna pH Visual */
+        .ph-scale-visual {
+            display: flex; width: 100%; height: 40px; border-radius: 10px; overflow: hidden; margin: 15px 0; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .ph-scale-visual div {
+            flex: 1; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* 2. Simulasi Kertas Lakmus */
+        .lakmus-container { display: flex; gap: 20px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
+        .lakmus-card {
+            background: white; border: 2px solid var(--border-color); border-radius: 15px; padding: 15px; text-align: center; width: 140px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .kertas-lakmus {
+            width: 60px; height: 120px; margin: 0 auto 10px auto; border-radius: 5px;
+            transition: background-color 0.5s, transform 0.3s; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+            position: relative; overflow: hidden;
+        }
+        /* Efek tekstur kertas */
+        .kertas-lakmus::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px);
+        }
+        .kertas-merah { background-color: #FF5252; }
+        .kertas-biru { background-color: #448AFF; }
+        
+        /* Animasi hover untuk simulasi */
+        .lakmus-card:hover .kertas-lakmus { transform: scale(1.05) rotate(2deg); }
+        .lakmus-card .label { font-weight: 800; font-size: 13px; color: var(--text-dark); }
+        .lakmus-card .desc { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+
+        /* Tombol interaktif simulasi */
+        .btn-simulasi {
+            background: var(--primary-blue); color: white; border: none; padding: 8px 15px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; font-family: 'Nunito';
+        }
+        .btn-simulasi:hover { background: #7A96C4; transform: scale(1.05); }
+
+        /* 3. Card Foto Ilmuwan / Contoh Bahan */
+        .foto-container { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; justify-content: center; }
+        .foto-card {
+            background: white; border-radius: 15px; padding: 10px; width: 130px; text-align: center; 
+            border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .foto-card:hover { transform: translateY(-5px); }
+        
+        /* Style untuk Gambar Asli */
+        .foto-img {
+            width: 100%; height: 100px; object-fit: cover; border-radius: 10px; margin-bottom: 8px;
+            background: #E0E0E0; /* Warna abu jika gambar gagal load */
+        }
+        
+        /* Style untuk Placeholder Emoji (Bahan) */
+        .foto-img-placeholder {
+            width: 100%; height: 90px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #F0F4F8; margin-bottom: 8px;
+        }
+        
+        .foto-card .judul { font-weight: 800; font-size: 13px; color: var(--text-dark); line-height: 1.2; }
+        .foto-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Video Placeholder */
+        .video-container { position: relative; width: 100%; padding-bottom: 56.25%; background: rgba(160, 196, 255, 0.2); border: 3px dashed var(--secondary); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-top: 15px; }
+        .video-placeholder-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: var(--primary); font-weight: bold; font-size: 16px; width: 80%; }
+        .video-placeholder-text span { font-size: 40px; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <div class="lab-bg"></div>
+    <img src="https://cdn-icons-png.flaticon.com/512/3659/3659935.png" alt="Maskot Labu" class="maskot">
+
+    <header class="nav-header">
+        <div style="font-weight: 900; font-size: 20px; color: var(--primary);">🧪 Dapur Kimia</div>
+        <nav class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="materi.html" class="active">Materi</a>
+            <a href="lab.html">Lab</a>
+            <a href="refleksi.html">Refleksi</a>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        
+        <!-- TUJUAN PEMBELAJARAN -->
+        <div class="card" style="border-color: var(--secondary);">
+            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">🎯 Tujuan Pembelajaran</h2>
+            <ul class="tujuan-list">
+                <li><span class="check-icon">✔</span> Membedakan sifat asam, basa, dan netral berdasarkan hasil uji indikator.</li>
+                <li><span class="check-icon">✔</span> Menghubungkan skala pH dengan konsentrasi ion H⁺ (pH = -log [H⁺]).</li>
+                <li><span class="check-icon">✔</span> Membedakan asam/basa kuat dan lemah melalui simulasi ionisasi.</li>
+                <li><span class="check-icon">✔</span> Menerapkan konsep netralisasi pada kasus sehari-hari.</li>
+                <li><span class="check-icon">✔</span> Mengevaluasi pilihan bahan berdasarkan data pH.</li>
+            </ul>
+        </div>
+
+        <!-- MATERI SINGKAT (ACCORDION) -->
+        <div class="card">
+            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">📖 Materi Singkat</h2>
+            
+            <div class="accordion-container">
+                
+                <!-- 1. TEORI ASAM BASA -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">1. Teori Asam Basa <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <p>Terdapat tiga teori utama yang menjelaskan bagaimana suatu zat dapat dikategorikan sebagai asam atau basa.</p>
+                        
+                        <div class="acc-subjudul">A. Teori Arrhenius (1884)</div>
+                        <!-- GAMBAR ARRHENIUS -->
+                        <div class="foto-container">
+                            <div class="foto-card">
+                                <img src="assets/img/arrhenius.jpg" alt="Svante Arrhenius" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Arrhenius'">
+                                <div class="judul">Svante Arrhenius</div>
+                                <div class="sub">Ilmuwan Swedia</div>
+                            </div>
+                        </div>
+                        <p>Menjelaskan sifat asam dan basa berdasarkan ion yang dihasilkan ketika dilarutkan dalam air.</p>
+                        <ul class="acc-list">
+                            <li><b>Asam:</b> Zat yang menghasilkan ion hidrogen (H⁺) dalam air.</li>
+                            <li><b>Basa:</b> Zat yang menghasilkan ion hidroksida (OH⁻) dalam air.</li>
+                        </ul>
+                        <div class="acc-rumus">HCl → H⁺ + Cl⁻</div>
+                        <div class="acc-rumus">NaOH → Na⁺ + OH⁻</div>
+
+                        <div class="acc-subjudul">B. Teori Bronsted-Lowry (1923)</div>
+                        <!-- GAMBAR BRONSTED & LOWRY -->
+                        <div class="foto-container">
+                            <div class="foto-card">
+                                <img src="assets/img/Bronsted.jpg" alt="Johannes Bronsted" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Bronsted'">
+                                <div class="judul">Johannes Bronsted</div>
+                                <div class="sub">Ilmuwan Denmark</div>
+                            </div>
+                            <div class="foto-card">
+                                <img src="assets/img/Lowry.jpg" alt="Thomas Lowry" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Lowry'">
+                                <div class="judul">Thomas Lowry</div>
+                                <div class="sub">Ilmuwan Inggris</div>
+                            </div>
+                        </div>
+                        <p>Berdasarkan perpindahan proton (H⁺).</p>
+                        <ul class="acc-list">
+                            <li><b>Asam:</b> Zat yang memberikan (donor) proton (H⁺).</li>
+                            <li><b>Basa:</b> Zat yang menerima (akseptor) proton (H⁺).</li>
+                        </ul>
+
+                        <div class="acc-subjudul">C. Teori Lewis (1923)</div>
+                        <!-- GAMBAR LEWIS -->
+                        <div class="foto-container">
+                            <div class="foto-card">
+                                <img src="assets/img/Gilbert Newton Lewis.jpg" alt="Gilbert N. Lewis" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Lewis'">
+                                <div class="judul">Gilbert N. Lewis</div>
+                                <div class="sub">Ilmuwan Amerika</div>
+                            </div>
+                        </div>
+                        <p>Berdasarkan perpindahan pasangan elektron.</p>
+                        <ul class="acc-list">
+                            <li><b>Asam:</b> Zat yang menerima pasangan elektron.</li>
+                            <li><b>Basa:</b> Zat yang memberikan pasangan elektron.</li>
+                        </ul>
+
+                        <div class="acc-subjudul">D. Perbedaan Ketiga Teori</div>
+                        <table class="acc-table">
+                            <tr><th>Teori</th><th>Asam</th><th>Basa</th></tr>
+                            <tr><td>Arrhenius</td><td>Menghasilkan H⁺ dalam air</td><td>Menghasilkan OH⁻ dalam air</td></tr>
+                            <tr><td>Bronsted-Lowry</td><td>Donor proton</td><td>Penerima proton</td></tr>
+                            <tr><td>Lewis</td><td>Penerima pasangan elektron</td><td>Pemberi pasangan elektron</td></tr>
+                        </table>
+                        <div class="acc-box"><b>Kesimpulan:</b> Ketiga teori memiliki cara pandang berbeda. Arrhenius fokus pada ion dalam air, Bronsted-Lowry pada perpindahan proton, dan Lewis pada perpindahan pasangan elektron.</div>
+                    </div>
+                </div>
+
+                <!-- 2. SIFAT ASAM, BASA, DAN NETRAL -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">2. Sifat Asam, Basa, dan Netral <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <div class="acc-subjudul">A. Larutan Asam</div>
+                        <ul class="acc-list">
+                            <li>Memiliki pH kurang dari 7.</li>
+                            <li>Mengubah kertas lakmus biru menjadi merah.</li>
+                            <li>Konsentrasi ion H⁺ lebih besar daripada OH⁻.</li>
+                        </ul>
+                        <!-- Visualisasi Contoh Bahan Asam (Emoji) -->
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🍋</div><div class="judul">Jeruk</div><div class="sub">Asam Sitrat</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🧴</div><div class="judul">Cuka</div><div class="sub">Asam Asetat</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🥤</div><div class="judul">Soda</div><div class="sub">Asam Karbonat</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">B. Larutan Basa</div>
+                        <ul class="acc-list">
+                            <li>Memiliki pH lebih dari 7.</li>
+                            <li>Mengubah kertas lakmus merah menjadi biru.</li>
+                            <li>Konsentrasi ion OH⁻ lebih besar daripada H⁺.</li>
+                        </ul>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🧼</div><div class="judul">Sabun</div><div class="sub">Basa</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🧺</div><div class="judul">Deterjen</div><div class="sub">Basa</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">💊</div><div class="judul">Antasida</div><div class="sub">Basa</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">C. Larutan Netral</div>
+                        <ul class="acc-list">
+                            <li>Memiliki pH sebesar 7 pada suhu 25°C.</li>
+                            <li>Konsentrasi ion H⁺ sama dengan OH⁻.</li>
+                        </ul>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">💧</div><div class="judul">Air Murni</div><div class="sub">Netral</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. SKALA pH DAN [H+] -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">3. Skala pH dan [H⁺] <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <div class="acc-subjudul">A. Pengertian pH</div>
+                        <p>pH (derajat keasaman) adalah ukuran tingkat keasaman larutan berdasarkan konsentrasi ion H⁺.</p>
+                        <span class="acc-rumus">pH = -log [H⁺]</span>
+
+                        <div class="acc-subjudul">B. Visualisasi Skala pH</div>
+                        <p>Berikut adalah representasi warna pH dari 0 (sangat asam) hingga 14 (sangat basa):</p>
+                        <div class="ph-scale-visual">
+                            <div style="background: #FF0000;">0</div>
+                            <div style="background: #FF3300;">1</div>
+                            <div style="background: #FF6600;">2</div>
+                            <div style="background: #FF9900;">3</div>
+                            <div style="background: #FFCC00;">4</div>
+                            <div style="background: #FFFF00; color: #333; text-shadow: none;">5</div>
+                            <div style="background: #CCFF00; color: #333; text-shadow: none;">6</div>
+                            <div style="background: #00CC00;">7</div>
+                            <div style="background: #00CCCC;">8</div>
+                            <div style="background: #0099FF;">9</div>
+                            <div style="background: #0066FF;">10</div>
+                            <div style="background: #0033FF;">11</div>
+                            <div style="background: #0000CC;">12</div>
+                            <div style="background: #000099;">13</div>
+                            <div style="background: #000066;">14</div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: bold; color: var(--text-dark); margin-top: 5px;">
+                            <span>Asam (0-6)</span><span>Netral (7)</span><span>Basa (8-14)</span>
+                        </div>
+
+                        <div class="acc-subjudul">C. Hubungan [H⁺] dan [OH⁻]</div>
+                        <span class="acc-rumus">Kw = [H⁺] × [OH⁻] = 10⁻¹⁴</span>
+                        <ul class="acc-list">
+                            <li>Asam: [H⁺] > [OH⁻]</li>
+                            <li>Netral: [H⁺] = [OH⁻]</li>
+                            <li>Basa: [H⁺] < [OH⁻]</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4. INDIKATOR ASAM BASA -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">4. Indikator Asam Basa <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <p>Indikator adalah zat yang digunakan untuk mengetahui sifat larutan melalui perubahan warna.</p>
+
+                        <div class="acc-subjudul">A. Indikator Alami</div>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🟡</div><div class="judul">Kunyit</div><div class="sub">Asam: Kuning<br>Basa: Jingga</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🟣</div><div class="judul">Kol Ungu</div><div class="sub">Asam: Merah Muda<br>Basa: Hijau</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🌺</div><div class="judul">Bunga Sepatu</div><div class="sub">Asam: Merah<br>Basa: Hijau</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">B. Simulasi Kertas Lakmus (Klik Tombol!)</div>
+                        <p>Klik tombol di bawah untuk melihat perubahan warna kertas lakmus saat diuji pada larutan asam atau basa.</p>
+                        
+                        <div class="lakmus-container">
+                            <!-- Lakmus Merah -->
+                            <div class="lakmus-card">
+                                <div id="kertas-merah-visual" class="kertas-lakmus kertas-merah"></div>
+                                <div class="label">Lakmus Merah</div>
+                                <div class="desc" id="desc-merah">Warna awal: Merah</div>
+                                <button class="btn-simulasi" onclick="ujiLakmusSimulasi('merah', 'asam')">Uji Asam</button>
+                                <button class="btn-simulasi" onclick="ujiLakmusSimulasi('merah', 'basa')">Uji Basa</button>
+                            </div>
+
+                            <!-- Lakmus Biru -->
+                            <div class="lakmus-card">
+                                <div id="kertas-biru-visual" class="kertas-lakmus kertas-biru"></div>
+                                <div class="label">Lakmus Biru</div>
+                                <div class="desc" id="desc-biru">Warna awal: Biru</div>
+                                <button class="btn-simulasi" onclick="ujiLakmusSimulasi('biru', 'asam')">Uji Asam</button>
+                                <button class="btn-simulasi" onclick="ujiLakmusSimulasi('biru', 'basa')">Uji Basa</button>
+                            </div>
+                        </div>
+
+                        <div class="acc-subjudul">C. Indikator Sintetis (Tabel Trayek pH)</div>
+                        <table class="acc-table">
+                            <tr><th>Indikator</th><th>Trayek pH</th><th>Perubahan Warna</th></tr>
+                            <tr><td>Fenolftalein (PP)</td><td>8,3–10,0</td><td>Tidak berwarna → Merah</td></tr>
+                            <tr><td>Metil Jingga (MO)</td><td>3,1–4,4</td><td>Merah → Kuning</td></tr>
+                            <tr><td>Metil Merah (MM)</td><td>4,4–6,2</td><td>Merah → Kuning</td></tr>
+                            <tr><td>Bromtimol Biru (BTB)</td><td>6,0–7,6</td><td>Kuning → Biru</td></tr>
+                        </table>
+
+                        <div class="acc-subjudul">D. pH Meter</div>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">📟</div><div class="judul">pH Meter</div><div class="sub">Akurasi Tinggi</div></div>
+                        </div>
+                        <p>Alat elektronik dengan elektroda sensitif ion H⁺. Memberikan nilai pH yang lebih presisi dibanding kertas lakmus.</p>
+                    </div>
+                </div>
+
+                <!-- 5. ASAM/BASA KUAT VS LEMAH -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">5. Asam/Basa Kuat vs Lemah <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <p>Kekuatan asam/basa ditentukan oleh kemampuan ionisasi dalam air.</p>
+
+                        <div class="acc-subjudul">A. Asam Kuat</div>
+                        <p>Terionisasi sempurna dalam air.</p>
+                        <span class="acc-rumus">[H⁺] = Ma × a</span>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🧪</div><div class="judul">HCl</div><div class="sub">Asam Kuat</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🧪</div><div class="judul">H₂SO₄</div><div class="sub">Asam Kuat</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">B. Asam Lemah</div>
+                        <p>Hanya terionisasi sebagian.</p>
+                        <span class="acc-rumus">[H⁺] = √(Ka × Ma)</span>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🧴</div><div class="judul">CH₃COOH</div><div class="sub">Asam Lemah</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🧪</div><div class="judul">HF</div><div class="sub">Asam Lemah</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">C. Basa Kuat</div>
+                        <p>Terionisasi sempurna menghasilkan OH⁻.</p>
+                        <span class="acc-rumus">[OH⁻] = Mb × b</span>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">🧼</div><div class="judul">NaOH</div><div class="sub">Basa Kuat</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🧼</div><div class="judul">KOH</div><div class="sub">Basa Kuat</div></div>
+                        </div>
+
+                        <div class="acc-subjudul">D. Basa Lemah</div>
+                        <p>Hanya terionisasi sebagian.</p>
+                        <span class="acc-rumus">[OH⁻] = √(Kb × Mb)</span>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">💨</div><div class="judul">NH₃</div><div class="sub">Basa Lemah</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. NETRALISASI DAN APLIKASINYA -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">6. Netralisasi dan Aplikasinya <span class="arrow">▶</span></div>
+                    <div class="accordion-content">
+                        <div class="acc-subjudul">A. Pengertian Netralisasi</div>
+                        <p>Reaksi kimia antara larutan asam dan basa yang menghasilkan garam dan air.</p>
+                        <span class="acc-rumus">H⁺ + OH⁻ → H₂O</span>
+                        <span class="acc-rumus">Asam + Basa → Garam + Air</span>
+
+                        <div class="acc-subjudul">B. Penerapan Sehari-hari</div>
+                        <div class="foto-container">
+                            <div class="foto-card"><div class="foto-img-placeholder">💊</div><div class="judul">Antasida</div><div class="sub">Netralkan Asam Lambung</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🌾</div><div class="judul">Kapur Pertanian</div><div class="sub">Kurangi Keasaman Tanah</div></div>
+                            <div class="foto-card"><div class="foto-img-placeholder">🏭</div><div class="judul">Pengolahan Limbah</div><div class="sub">Sesuaikan pH Limbah</div></div>
+                        </div>
+
+                        <div class="acc-box"><b>Kesimpulan:</b> Reaksi netralisasi sangat penting untuk mengurangi atau menyesuaikan tingkat keasaman larutan dalam kehidupan sehari-hari.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIDEO PENGANTAR -->
+        <div class="card">
+            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">🎬 Video Pengantar</h2>
+            <p style="font-size: 14px; color: var(--text-muted);">Tonton video singkat ini untuk memahami konsep dasar Asam & Basa sebelum masuk ke Lab Virtual.</p>
+            
+            <div class="video-container" id="video-player">
+                <div class="video-placeholder-text">
+                    <span>🎥</span>
+                    Placeholder Video (1-3 Menit)<br>
+                    <small style="font-weight: normal; font-size: 13px;">Klik tombol di bawah untuk menyisipkan link YouTube kalian.</small>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn-primary" onclick="embedVideo()">Sisipkan Video YouTube</button>
+            </div>
+        </div>
+
+        <!-- Tombol Lanjut ke Lab -->
+        <div style="text-align: center; margin-top: 40px; margin-bottom: 50px;">
+            <a href="lab.html" class="btn-primary" style="text-decoration: none; display: inline-block; padding: 15px 40px; font-size: 18px;">
+                🔬 Masuk Lab Virtual
+            </a>
+        </div>
+    </div>
+
+    <!-- Script Logika Accordion, Video, & Simulasi Lakmus -->
+    <script>
+        // 1. Logika Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            item.classList.toggle('active');
+        }
+
+        // 2. Logika Embed Video YouTube
+        function embedVideo() {
+            const videoId = "dQw4w9WgXcQ"; // Ganti dengan ID video kelompok kalian
+            const player = document.getElementById('video-player');
+            player.style.background = "black";
+            player.style.border = "none";
+            player.innerHTML = `
+                <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 20px;" 
+                        src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                        title="Video Pengantar" frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        // 3. Logika Simulasi Kertas Lakmus
+        function ujiLakmusSimulasi(jenisKertas, jenisLarutan) {
+            const kertas = document.getElementById(`kertas-${jenisKertas}-visual`);
+            const desc = document.getElementById(`desc-${jenisKertas}`);
+
+            if (jenisKertas === 'merah') {
+                if (jenisLarutan === 'asam') {
+                    kertas.style.backgroundColor = '#FF5252'; // Tetap Merah
+                    desc.innerHTML = 'Larutan Asam: <b>Tetap Merah</b>';
+                    desc.style.color = '#D32F2F';
+                } else {
+                    kertas.style.backgroundColor = '#448AFF'; // Berubah Biru
+                    desc.innerHTML = 'Larutan Basa: <b>Berubah Biru</b>';
+                    desc.style.color = '#1976D2';
+                }
+            } else if (jenisKertas === 'biru') {
+                if (jenisLarutan === 'asam') {
+                    kertas.style.backgroundColor = '#FF5252'; // Berubah Merah
+                    desc.innerHTML = 'Larutan Asam: <b>Berubah Merah</b>';
+                    desc.style.color = '#D32F2F';
+                } else {
+                    kertas.style.backgroundColor = '#448AFF'; // Tetap Biru
+                    desc.innerHTML = 'Larutan Basa: <b>Tetap Biru</b>';
+                    desc.style.color = '#1976D2';
+                }
+            }
+
+            // Efek getar kecil sebagai feedback
+            kertas.style.transform = 'scale(1.1) rotate(-3deg)';
+            setTimeout(() => { kertas.style.transform = 'scale(1) rotate(0deg)'; }, 300);
+        }
+    </script>
+</body>
+</html>

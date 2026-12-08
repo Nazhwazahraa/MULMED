@@ -1,0 +1,32 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+:root {
+    --bg-color: #E8E2F5; /* Warna ungu pastel background */
+    --card-bg: #FFFDF8;  /* Warna putih krem untuk card */
+    --primary: #9CB4D9;  /* Biru tombol */
+    --text-dark: #4A4A4A;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Desain Card Umum */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border: 2px dashed #D1C4E9; /* Efek putus-putus seperti di UI kalian */
+}

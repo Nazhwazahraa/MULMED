@@ -1,5 +1,5 @@
 /* =======================================================
-   GLOBAL CSS - DISEMPURNAKAN (Mendekati Desain Figma)
+   GLOBAL CSS - POLA IKON KIMIA
    ======================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
@@ -41,20 +41,31 @@ body {
     padding: 0;
     transition: background-color 0.3s, color 0.3s;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
-/* Latar Belakang Lab (Abstract Shapes) */
+/* =========================================
+   BACKGROUND POLA IKON KIMIA (PATTERN)
+   ========================================= */
 .lab-bg {
-    position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    z-index: -1;
-    background: 
-        radial-gradient(circle at 15% 30%, rgba(156, 180, 217, 0.2) 0%, transparent 40%),
-        radial-gradient(circle at 85% 70%, rgba(197, 186, 227, 0.2) 0%, transparent 40%);
-    pointer-events: none;
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; 
+    width: 100vw !important; height: 100vh !important;
+    z-index: -1 !important;
+    pointer-events: none !important;
+    
+    /* Warna dasar pastel */
+    background-color: #F4F1FE !important;
+    
+    /* Pola ikon kimia (Tabung Reaksi, Atom, Molekul) */
+    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239CB4D9' fill-opacity='0.2'%3E%3C!-- Atom --%3E%3Cpath d='M60 20c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10zm0 15c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z'/%3E%3C!-- Tabung Reaksi --%3E%3Cpath d='M20 40v30c0 5.5 4.5 10 10 10s10-4.5 10-10V40h-5v30c0 2.8-2.2 5-5 5s-5-2.2-5-5V40h-5z'/%3E%3C!-- Molekul --%3E%3Ccircle cx='90' cy='80' r='5'/%3E%3Ccircle cx='80' cy='90' r='3'/%3E%3Ccircle cx='100' cy='85' r='4'/%3E%3Cpath d='M90 80 L80 90 M90 80 L100 85' stroke='%239CB4D9' stroke-width='1.5' stroke-opacity='0.4'/%3E%3C!-- Tabung Reaksi Kecil --%3E%3Cpath d='M100 20v15c0 3.3 2.7 6 6 6s6-2.7 6-6V20h-3v15c0 1.7-1.3 3-3 3s-3-1.3-3-3V20h-3z'/%3E%3C/g%3E%3C/svg%3E") !important;
+    background-repeat: repeat !important;
+    background-size: 150px 150px !important;
 }
 
-/* Navigasi Header */
+/* =========================================
+   NAVIGASI HEADER
+   ========================================= */
 .nav-header {
     background: var(--bg-card);
     padding: 12px 40px;
@@ -77,7 +88,9 @@ body {
     border-bottom: 3px solid var(--primary-blue);
 }
 
-/* Container & Card */
+/* =========================================
+   CONTAINER & CARD
+   ========================================= */
 .container {
     max-width: 1280px;
     margin: 40px auto;
@@ -93,7 +106,9 @@ body {
     transition: transform 0.2s;
 }
 
-/* Tombol Global */
+/* =========================================
+   TOMBOL GLOBAL
+   ========================================= */
 .btn-primary {
     background: var(--primary-blue);
     color: white; border: none;
@@ -108,7 +123,9 @@ body {
     box-shadow: 0 0 0 #7A96C4;
 }
 
-/* Maskot Floating */
+/* =========================================
+   MASKOT FLOATING
+   ========================================= */
 .maskot {
     position: fixed; bottom: 30px; left: 30px;
     width: 120px; z-index: 100;
@@ -183,8 +200,8 @@ body {
 }
 
 /* Varian Warna Aksen */
-.toast.success { border-bottom-color: var(--success); }
-.toast.error { border-bottom-color: var(--danger); }
+.toast.success { border-bottom-color: var(--green-success); }
+.toast.error { border-bottom-color: #EF476F; }
 .toast.info { border-bottom-color: var(--primary-blue); }
 .toast.warning { border-bottom-color: #FFB74D; }
 

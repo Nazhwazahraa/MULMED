@@ -1,5 +1,5 @@
 // ==========================================
-// 1. FUNGSI NOTIFIKASI BUBBLE (CEPAT)
+// 1. FUNGSI NOTIFIKASI BUBBLE (TOAST)
 // ==========================================
 function showToast(message, type = 'info') {
     let overlay = document.querySelector('.toast-overlay');
@@ -47,20 +47,15 @@ function hideAllToasts() {
 }
 
 // ==========================================
-// 2. DATABASE BAHAN (UPDATE: 10 BAHAN BARU)
+// 2. DATABASE BAHAN
 // ==========================================
 const databaseBahan = [
-    // Golongan ASAM
     { id: "lemon", nama: "Lemon", sifat: "Asam", phDasar: 2, warna: "#FFF59D", emoji: "🍋" },
     { id: "cuka", nama: "Cuka", sifat: "Asam", phDasar: 3, warna: "#FFCDD2", emoji: "🧴" },
     { id: "kola", nama: "Kola", sifat: "Asam", phDasar: 3.5, warna: "#6D4C41", emoji: "🥤" },
     { id: "kopi", nama: "Kopi", sifat: "Asam", phDasar: 5, warna: "#8D6E63", emoji: "☕" },
     { id: "susu", nama: "Susu", sifat: "Asam", phDasar: 6, warna: "#FFF9C4", emoji: "🥛" },
-    
-    // Golongan NETRAL
     { id: "air", nama: "Air", sifat: "Netral", phDasar: 7, warna: "#E0F7FA", emoji: "💧" },
-    
-    // Golongan BASA
     { id: "sabun", nama: "Sabun", sifat: "Basa", phDasar: 9, warna: "#B3E5FC", emoji: "🧼" },
     { id: "soda_kue", nama: "Soda Kue", sifat: "Basa", phDasar: 9, warna: "#EEEEEE", emoji: "🧁" },
     { id: "deterjen", nama: "Deterjen", sifat: "Basa", phDasar: 10, warna: "#E1BEE7", emoji: "🧺" },
@@ -68,116 +63,30 @@ const databaseBahan = [
 ];
 
 let bahanAktif = null;
-
-// Variabel untuk log pencampuran
 let daftarBahanDiGelas = []; 
 
 // ==========================================
-// 3. DATA MISI & VARIABEL MISI
-// ==========================================
-const daftarMisi = [
-    { id: 1, teks: "Temukan 3 bahan yang bersifat ASAM!", tipe: "asam", target: 3 },
-    { id: 2, teks: "Temukan 2 bahan yang bersifat BASA!", tipe: "basa", target: 2 },
-    { id: 3, teks: "Temukan 1 bahan yang bersifat NETRAL!", tipe: "netral", target: 1 },
-    { id: 4, teks: "Gunakan pH Meter pada bahan yang sudah dimasukkan!", tipe: "ph_meter", target: 1 },
-    { id: 5, teks: "Uji bahan Asam dengan Lakmus Biru!", tipe: "lakmus", target: 1 }
-];
-
-let misiAktifIndex = 0;
-let skorMisiUtama = 0;
-let progresMisiSaatIni = 0; 
-let bahanTercatatDiMisi = []; 
-
-// ==========================================
-// 4. RENDER KARTU BAHAN
+// 3. RENDER KARTU BAHAN (TANPA LABEL)
 // ==========================================
 function renderBahan() {
     const grid = document.getElementById('grid-bahan');
     if (!grid) return;
     grid.innerHTML = ""; 
     databaseBahan.forEach(bahan => {
-        let bgTag, colorTag;
-        if (bahan.sifat === 'Asam') { bgTag = '#FFEBEE'; colorTag = '#D32F2F'; }
-        else if (bahan.sifat === 'Basa') { bgTag = '#E3F2FD'; colorTag = '#1976D2'; }
-        else { bgTag = '#F5F5F5'; colorTag = '#616161'; }
-
         const btn = document.createElement('button');
         btn.className = "btn-bahan";
         btn.onclick = () => tuangBahan(bahan);
+        // Label sifat (Asam/Basa/Netral) sudah dihapus dari sini
         btn.innerHTML = `
             <span class="emoji">${bahan.emoji}</span>
             <span class="nama">${bahan.nama}</span>
-            <span class="tag" style="background: ${bgTag}; color: ${colorTag};">${bahan.sifat}</span>
         `;
         grid.appendChild(btn);
     });
 }
 
 // ==========================================
-// 5. LOGIKA MISI
-// ==========================================
-function perbaruiTampilanMisi() {
-    const misiBox = document.getElementById('misi-aktif-box');
-    const skorEl = document.getElementById('skor-misi-dinamis');
-    
-    skorEl.innerText = skorMisiUtama;
-
-    if (misiAktifIndex >= daftarMisi.length) {
-        misiBox.innerHTML = `🎉 <b>Semua Misi Selesai!</b> Hebat!`;
-        misiBox.style.background = "#E8F5E9";
-        misiBox.style.color = "#2E7D32";
-        misiBox.style.borderColor = "#A5D6A7";
-        
-        const tabTantangan = document.getElementById('tab-tantangan');
-        tabTantangan.disabled = false;
-        tabTantangan.innerHTML = 'B. Tantangan 🏆';
-        
-        showToast("🔓 Tantangan telah terbuka! Silakan klik tab B.", "success");
-        return;
-    }
-
-    const misi = daftarMisi[misiAktifIndex];
-    misiBox.innerHTML = `Misi ${misi.id}: ${misi.teks}<br><small style="font-weight: normal; opacity: 0.8;">Progres: ${progresMisiSaatIni} / ${misi.target}</small>`;
-}
-
-function cekMisi(bahanAtauTipe) {
-    if (misiAktifIndex >= daftarMisi.length) return;
-    
-    const misi = daftarMisi[misiAktifIndex];
-    let cocok = false;
-
-    if (misi.tipe === 'asam' && bahanAtauTipe === 'Asam') cocok = true;
-    if (misi.tipe === 'basa' && bahanAtauTipe === 'Basa') cocok = true;
-    if (misi.tipe === 'netral' && bahanAtauTipe === 'Netral') cocok = true;
-    if (misi.tipe === 'ph_meter' && bahanAtauTipe === 'ph_meter_aksi') cocok = true;
-    if (misi.tipe === 'lakmus' && bahanAtauTipe === 'lakmus_biru_aksi') cocok = true;
-
-    if (cocok) {
-        if (bahanAktif && ['asam', 'basa', 'netral'].includes(misi.tipe)) {
-            if (bahanTercatatDiMisi.includes(bahanAktif.id)) return;
-            bahanTercatatDiMisi.push(bahanAktif.id);
-        }
-
-        progresMisiSaatIni++;
-        
-        if (progresMisiSaatIni >= misi.target) {
-            skorMisiUtama++;
-            showToast(`🎉 Misi ${misi.id} Selesai!`, "success");
-            
-            setTimeout(() => {
-                misiAktifIndex++;
-                progresMisiSaatIni = 0;
-                bahanTercatatDiMisi = [];
-                perbaruiTampilanMisi();
-            }, 1500);
-        } else {
-            perbaruiTampilanMisi();
-        }
-    }
-}
-
-// ==========================================
-// 6. LOGIKA TUANG BAHAN (LOG PENCAMPURAN)
+// 4. LOGIKA TUANG BAHAN (PENCAMPURAN)
 // ==========================================
 function tuangBahan(bahan) {
     bahanAktif = bahan;
@@ -198,7 +107,7 @@ function tuangBahan(bahan) {
 
     document.getElementById('teks-info').innerHTML = `
         <div style="font-size: 14px; margin-bottom: 5px;">Campuran: <b>${teksCampuran}</b></div>
-        <div style="font-size: 12px; color: var(--text-light); font-weight: 400;">Larutan bersifat ${bahan.sifat}.${infoNetralisasi}</div>
+        <div style="font-size: 12px; color: var(--text-light); font-weight: 400;">Silakan uji menggunakan alat di bawah.${infoNetralisasi}</div>
     `;
 
     let isi = document.getElementById('isi-cairan');
@@ -210,12 +119,10 @@ function tuangBahan(bahan) {
         phTampil = 7; 
     }
     document.getElementById('slider-ph').value = phTampil;
-
-    cekMisi(bahan.sifat);
 }
 
 // ==========================================
-// 7. LOGIKA ALAT UJI
+// 5. LOGIKA ALAT UJI
 // ==========================================
 function ujiAlat(jenis) {
     if (!bahanAktif) return showToast("Masukkan bahan ke gelas dulu!", "warning");
@@ -238,21 +145,119 @@ function ujiAlat(jenis) {
         let sifatFinal = isCampuranNetral ? "Netral (Hasil Netralisasi)" : bahanAktif.sifat;
         html = `📟 Nilai pH: <b style="font-size: 20px; color: var(--primary-blue);">${phFinal}</b><br>Larutan ${sifatFinal}.`;
     } else if (jenis === 'zoom_molekul') {
-        if (isCampuranNetral) html = `🔬 Terlihat ion H⁺ dan OH⁻ yang seimbang (Netralisasi).`;
-        else if (bahanAktif.sifat === 'Asam') html = `🔬 Terlihat banyak ion <b>H⁺</b> (merah).`;
-        else if (bahanAktif.sifat === 'Basa') html = `🔬 Terlihat banyak ion <b>OH⁻</b> (biru).`;
+        // Buka Modal Zoom Molekul
+        bukaZoomMolekul();
+        
+        if (isCampuranNetral) html = `🔬 Ion H⁺ dan OH⁻ seimbang (Netralisasi).`;
+        else if (bahanAktif.sifat === 'Asam') html = `🔬 Banyak ion <b>H⁺</b> (merah).`;
+        else if (bahanAktif.sifat === 'Basa') html = `🔬 Banyak ion <b>OH⁻</b> (biru).`;
         else html = `🔬 Ion H⁺ dan OH⁻ seimbang.`;
     }
+    
     hasilBox.innerHTML = html;
     
-    showToast(`Alat ${jenis.replace('_', ' ')} digunakan.`, "info");
-
-    if (jenis === 'ph_meter') cekMisi('ph_meter_aksi');
-    if (jenis === 'lakmus_biru' && bahanAktif.sifat === 'Asam' && !isCampuranNetral) cekMisi('lakmus_biru_aksi');
+    if (jenis !== 'zoom_molekul') {
+        showToast(`Alat ${jenis.replace('_', ' ')} digunakan.`, "info");
+    }
 }
 
 // ==========================================
-// 8. FUNGSI LAINNYA
+// 6. FUNGSI ZOOM MOLEKUL (SIMULASI PARTIKEL)
+// ==========================================
+function bukaZoomMolekul() {
+    const modal = document.getElementById('modal-molekul');
+    const area = document.getElementById('area-partikel');
+    const judul = document.getElementById('judul-sifat');
+    const teks = document.getElementById('teks-molekul');
+    
+    // Reset area
+    area.innerHTML = '';
+    
+    let adaAsam = daftarBahanDiGelas.some(b => b.sifat === 'Asam');
+    let adaBasa = daftarBahanDiGelas.some(b => b.sifat === 'Basa');
+    let isCampuranNetral = adaAsam && adaBasa;
+
+    let jmlH = 0, jmlOH = 0, jmlMolekul = 0;
+
+    // Tentukan komposisi partikel
+    if (isCampuranNetral) {
+        judul.innerText = "Larutan Netral (Hasil Netralisasi)";
+        judul.style.color = "#2E7D32";
+        teks.innerHTML = "Reaksi asam dan basa telah sempurna. Ion H⁺ dan OH⁻ bergabung membentuk air (H₂O).";
+        jmlMolekul = 40;
+        jmlH = 2; jmlOH = 2;
+    } else if (bahanAktif.sifat === 'Asam') {
+        judul.innerText = `Asam: ${bahanAktif.nama}`;
+        judul.style.color = "#D32F2F";
+        teks.innerHTML = "Asam melepaskan ion <b>H⁺</b> dalam air. Molekul asam yang belum terionisasi masih banyak.";
+        jmlH = 25; jmlMolekul = 15; jmlOH = 1;
+    } else if (bahanAktif.sifat === 'Basa') {
+        judul.innerText = `Basa: ${bahanAktif.nama}`;
+        judul.style.color = "#1976D2";
+        teks.innerHTML = "Basa melepaskan ion <b>OH⁻</b> dalam air. Molekul basa yang belum terionisasi masih banyak.";
+        jmlOH = 25; jmlMolekul = 15; jmlH = 1;
+    } else {
+        judul.innerText = `Netral: ${bahanAktif.nama}`;
+        judul.style.color = "#616161";
+        teks.innerHTML = "Hanya terdapat molekul air murni. Konsentrasi ion H⁺ dan OH⁻ sangat kecil dan seimbang.";
+        jmlMolekul = 35; jmlH = 2; jmlOH = 2;
+    }
+
+    // Fungsi membuat partikel
+    function buatPartikel(jumlah, warna, teksPartikel) {
+        for (let i = 0; i < jumlah; i++) {
+            const p = document.createElement('div');
+            p.innerText = teksPartikel;
+            p.style.position = 'absolute';
+            p.style.width = teksPartikel ? '25px' : '15px';
+            p.style.height = teksPartikel ? '25px' : '15px';
+            p.style.backgroundColor = warna;
+            p.style.borderRadius = '50%';
+            p.style.color = 'white';
+            p.style.fontSize = '10px';
+            p.style.fontWeight = 'bold';
+            p.style.display = 'flex';
+            p.style.justifyContent = 'center';
+            p.style.alignItems = 'center';
+            p.style.boxShadow = '0 2px 5px rgba(0,0,0,0.2)';
+            
+            // Posisi acak
+            p.style.left = Math.random() * 80 + '%';
+            p.style.top = Math.random() * 80 + '%';
+            
+            // Animasi melayang
+            const duration = Math.random() * 3 + 2;
+            const xMove = (Math.random() - 0.5) * 100;
+            const yMove = (Math.random() - 0.5) * 100;
+            
+            p.animate([
+                { transform: 'translate(0, 0)' },
+                { transform: `translate(${xMove}px, ${yMove}px)` },
+                { transform: 'translate(0, 0)' }
+            ], {
+                duration: duration * 1000,
+                iterations: Infinity,
+                direction: 'alternate',
+                easing: 'ease-in-out'
+            });
+            
+            area.appendChild(p);
+        }
+    }
+
+    buatPartikel(jmlH, '#FF8A8A', 'H⁺');
+    buatPartikel(jmlOH, '#8AC5FF', 'OH⁻');
+    buatPartikel(jmlMolekul, '#B4A0E5', '');
+
+    modal.style.display = 'flex';
+}
+
+function tutupZoomMolekul() {
+    document.getElementById('modal-molekul').style.display = 'none';
+}
+
+// ==========================================
+// 7. FUNGSI LAINNYA
 // ==========================================
 function updateKonsentrasi(val) {
     document.getElementById('val-konsentrasi').innerText = val;
@@ -272,15 +277,11 @@ function bersihkanGelas() {
 }
 
 // ==========================================
-// 9. SWITCH MODE (DENGAN VALIDASI KUNCI)
+// 8. SWITCH MODE
 // ==========================================
 function switchMode(mode) {
     const tabEksplorasi = document.getElementById('tab-eksplorasi');
     const tabTantangan = document.getElementById('tab-tantangan');
-
-    if (mode === 'tantangan' && tabTantangan.disabled) {
-        return showToast("Selesaikan semua misi dulu ya!", "warning");
-    }
 
     document.getElementById('mode-eksplorasi').style.display = 'none';
     document.getElementById('mode-tantangan').style.display = 'none';
@@ -294,24 +295,14 @@ function switchMode(mode) {
         tabTantangan.classList.add('active');
         tabEksplorasi.classList.remove('active');
         
-        if(typeof mulaiTantangan === 'function') mulaiTantangan();
+        if(typeof mulaiKuisTantangan === 'function') mulaiKuisTantangan();
+        else if(typeof mulaiTantangan === 'function') mulaiTantangan();
     }
 }
 
 // ==========================================
-// 10. FUNGSI PENGUNCIAN
-// ==========================================
-function kunciEksplorasi() {
-    const tabEksplorasi = document.getElementById('tab-eksplorasi');
-    tabEksplorasi.disabled = true;
-    tabEksplorasi.innerHTML = 'A. Eksplorasi 🔒';
-    showToast("Kamu sudah menyelesaikan tantangan. Lanjut ke Refleksi!", "success");
-}
-
-// ==========================================
-// 11. INISIALISASI
+// 9. INISIALISASI
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
     renderBahan();
-    perbaruiTampilanMisi();
 });

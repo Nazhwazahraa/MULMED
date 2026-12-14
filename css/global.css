@@ -1,33 +1,32 @@
 /* =======================================================
-   GLOBAL CSS - POLA IKON KIMIA
+   GLOBAL CSS - VERSI ANIMASI KIMIA HIDUP
    ======================================================= */
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
-    /* Palet Warna Persis Figma */
-    --bg-page: #EAE6F7;
-    --bg-card: #FFFBF5;
-    --text-dark: #4A4A4A;
-    --text-light: #8E8E8E;
+    /* Palet Warna Kontras Tinggi (Warna Dasar Tetap) */
+    --bg-page: #EAE6F7; 
+    --bg-card: rgba(255, 255, 255, 0.98); 
+    --text-dark: #0F172A; 
+    --text-light: #475569; 
     
-    --primary-blue: #9CB4D9;
-    --primary-blue-hover: #8AA8D6;
-    --purple-border: #C5BAE3;
-    --yellow-accent: #FFE082;
-    --green-success: #A8D5BA;
+    --primary-blue: #6C63FF; 
+    --purple-border: #D0C9EA;
+    --green-success: #00BFA5;
+    --danger: #EF476F;
     
-    --shadow-soft: 0 8px 24px rgba(142, 148, 242, 0.15);
-    --shadow-inset: inset 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-soft: 0 10px 30px rgba(108, 99, 255, 0.15);
+    --shadow-3d: 0 8px 0 var(--purple-border);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg-page: #1E1E2F;
-        --bg-card: #2A2A40;
-        --text-dark: #F0F0F0;
-        --text-light: #B0B0C0;
-        --purple-border: #4A4A6A;
-        --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.3);
+        --bg-page: #0F0F1A;
+        --bg-card: rgba(26, 26, 46, 0.98);
+        --text-dark: #F8FAFC; 
+        --text-light: #94A3B8;
+        --purple-border: #334155;
+        --shadow-3d: 0 8px 0 var(--purple-border);
     }
 }
 
@@ -39,28 +38,52 @@ body {
     color: var(--text-dark);
     margin: 0;
     padding: 0;
-    transition: background-color 0.3s, color 0.3s;
     min-height: 100vh;
+    position: relative;
     overflow-x: hidden;
 }
 
 /* =========================================
-   BACKGROUND POLA IKON KIMIA (PATTERN)
+   LATAR BELAKANG ANIMASI KIMIA
    ========================================= */
 .lab-bg {
-    position: fixed !important;
-    top: 0 !important; left: 0 !important; 
-    width: 100vw !important; height: 100vh !important;
-    z-index: -1 !important;
-    pointer-events: none !important;
-    
-    /* Warna dasar pastel */
-    background-color: #F4F1FE !important;
-    
-    /* Pola ikon kimia (Tabung Reaksi, Atom, Molekul) */
-    background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239CB4D9' fill-opacity='0.2'%3E%3C!-- Atom --%3E%3Cpath d='M60 20c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10-4.5-10-10-10zm0 15c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z'/%3E%3C!-- Tabung Reaksi --%3E%3Cpath d='M20 40v30c0 5.5 4.5 10 10 10s10-4.5 10-10V40h-5v30c0 2.8-2.2 5-5 5s-5-2.2-5-5V40h-5z'/%3E%3C!-- Molekul --%3E%3Ccircle cx='90' cy='80' r='5'/%3E%3Ccircle cx='80' cy='90' r='3'/%3E%3Ccircle cx='100' cy='85' r='4'/%3E%3Cpath d='M90 80 L80 90 M90 80 L100 85' stroke='%239CB4D9' stroke-width='1.5' stroke-opacity='0.4'/%3E%3C!-- Tabung Reaksi Kecil --%3E%3Cpath d='M100 20v15c0 3.3 2.7 6 6 6s6-2.7 6-6V20h-3v15c0 1.7-1.3 3-3 3s-3-1.3-3-3V20h-3z'/%3E%3C/g%3E%3C/svg%3E") !important;
-    background-repeat: repeat !important;
-    background-size: 150px 150px !important;
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -2; 
+    background-color: var(--bg-page);
+    /* Pola Grid Halus */
+    background-image: 
+        linear-gradient(rgba(108, 99, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Animasi Partikel (Molekul / Rumus) */
+.lab-bg::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="20" cy="20" r="8" fill="%236C63FF" opacity="0.2"/><circle cx="100" cy="100" r="12" fill="%2300BFA5" opacity="0.2"/><circle cx="180" cy="40" r="6" fill="%23EF476F" opacity="0.2"/><line x1="20" y1="20" x2="100" y2="100" stroke="%236C63FF" stroke-width="2" opacity="0.1"/><line x1="100" y1="100" x2="180" y2="40" stroke="%2300BFA5" stroke-width="2" opacity="0.1"/></svg>');
+    background-size: 300px 300px;
+    animation: floatingMolecules 20s linear infinite;
+    z-index: -1;
+}
+
+/* Pendaran Warna (Soft Orbs) */
+.lab-bg::after {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(108, 99, 255, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 90% 80%, rgba(0, 191, 165, 0.15) 0%, transparent 30%);
+    animation: pulseGlow 8s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes floatingMolecules {
+    0% { background-position: 0 0; }
+    100% { background-position: 300px 300px; }
+}
+
+@keyframes pulseGlow {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.1); }
 }
 
 /* =========================================
@@ -68,21 +91,19 @@ body {
    ========================================= */
 .nav-header {
     background: var(--bg-card);
-    padding: 12px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: var(--shadow-soft);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 2px solid var(--purple-border);
+    backdrop-filter: blur(15px); 
+    padding: 15px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    position: sticky; top: 0; z-index: 1000;
+    border-bottom: 2px solid rgba(108, 99, 255, 0.1);
 }
 .nav-links { display: flex; gap: 30px; }
 .nav-links a {
-    text-decoration: none; color: var(--text-light); font-weight: 700;
-    font-size: 15px; transition: color 0.3s; padding: 5px 0;
+    text-decoration: none; color: var(--text-light); font-weight: 800;
+    font-size: 16px; transition: all 0.3s; padding: 5px 0;
 }
+.nav-links a:hover { color: var(--primary-blue); }
 .nav-links a.active {
     color: var(--primary-blue);
     border-bottom: 3px solid var(--primary-blue);
@@ -95,42 +116,42 @@ body {
     max-width: 1280px;
     margin: 40px auto;
     padding: 0 20px;
+    position: relative; z-index: 10;
 }
 
 .card {
     background: var(--bg-card);
     border-radius: 24px;
-    padding: 24px;
-    box-shadow: var(--shadow-soft);
-    border: 2px dashed var(--purple-border);
-    transition: transform 0.2s;
+    padding: 35px; /* Padding ditambah biar lega */
+    border: 3px solid var(--purple-border);
+    box-shadow: var(--shadow-3d);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 12px 0 var(--purple-border);
 }
 
 /* =========================================
-   TOMBOL GLOBAL
+   TOMBOL & MASKOT
    ========================================= */
 .btn-primary {
-    background: var(--primary-blue);
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #A855F7 100%);
     color: white; border: none;
-    padding: 12px 30px; border-radius: 20px;
+    padding: 14px 32px; border-radius: 20px;
     font-weight: 800; font-family: 'Nunito', sans-serif;
     font-size: 16px; cursor: pointer;
-    box-shadow: 0 4px 0 #7A96C4; /* Efek 3D tombol */
+    box-shadow: 0 6px 0 #4338CA; 
     transition: all 0.1s; display: inline-block; text-decoration: none;
 }
-.btn-primary:active {
-    transform: translateY(4px);
-    box-shadow: 0 0 0 #7A96C4;
-}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #4338CA; }
+.btn-primary:active { transform: translateY(4px); box-shadow: 0 2px 0 #4338CA; }
 
-/* =========================================
-   MASKOT FLOATING
-   ========================================= */
 .maskot {
     position: fixed; bottom: 30px; left: 30px;
     width: 120px; z-index: 100;
     animation: float 4s ease-in-out infinite;
-    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.1));
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
 }
 @keyframes float {
     0% { transform: translateY(0px) rotate(0deg); }
@@ -139,85 +160,28 @@ body {
 }
 
 /* =========================================
-   CUSTOM TOAST NOTIFICATION (TENGAH LAYAR)
+   CUSTOM TOAST NOTIFICATION
    ========================================= */
-
-/* Latar belakang gelap transparan */
 .toast-overlay {
-    position: fixed;
-    top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(3px); /* Efek blur kaca */
-    z-index: 9998;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none; /* Biar ga ngehalangi klik saat hidden */
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px);
+    z-index: 9998; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; 
 }
-.toast-overlay.show {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-/* Container Bubble */
+.toast-overlay.show { opacity: 1; pointer-events: auto; }
 .toast-container {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%); /* Trik center posisi */
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    pointer-events: none; 
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 9999; display: flex; flex-direction: column; align-items: center; gap: 15px; pointer-events: none; 
 }
-
-/* Desain Bubble */
 .toast {
-    background: var(--bg-card);
-    color: var(--text-dark);
-    padding: 20px 30px;
-    border-radius: 25px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-    border-bottom: 6px solid var(--primary-blue); /* Aksen di bawah */
-    font-weight: 800;
-    font-size: 16px;
-    display: flex;
-    flex-direction: column; /* Ikon di atas, teks di bawah */
-    align-items: center;
-    text-align: center;
-    min-width: 280px;
-    max-width: 400px;
-    opacity: 0;
-    transform: scale(0.7) translateY(20px); /* Efek mengecil saat muncul */
-    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* Efek membal */
-    pointer-events: auto;
+    background: var(--bg-card); color: var(--text-dark); padding: 20px 30px;
+    border-radius: 25px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    border-bottom: 6px solid var(--primary-blue); font-weight: 800; font-size: 16px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    min-width: 280px; max-width: 400px; opacity: 0; transform: scale(0.7) translateY(20px);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); pointer-events: auto;
 }
-
-.toast.show {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-}
-
-/* Varian Warna Aksen */
+.toast.show { opacity: 1; transform: scale(1) translateY(0); }
 .toast.success { border-bottom-color: var(--green-success); }
-.toast.error { border-bottom-color: #EF476F; }
-.toast.info { border-bottom-color: var(--primary-blue); }
-.toast.warning { border-bottom-color: #FFB74D; }
-
-/* Ikon */
-.toast-icon {
-    font-size: 40px;
-    margin-bottom: 10px;
-}
-
-/* Teks */
-.toast-message {
-    line-height: 1.5;
-}
-
-.btn-opsi:hover {
-    background: #F0F4F8 !important;
-    border-color: var(--primary-blue) !important;
-    transform: translateX(5px);
-}
+.toast.error { border-bottom-color: var(--danger); }
+.toast-icon { font-size: 40px; margin-bottom: 10px; }
+.toast-message { line-height: 1.5; }

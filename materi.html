@@ -7,107 +7,123 @@
     <link rel="stylesheet" href="css/global.css">
     <style>
         /* =========================================
-           CSS KHUSUS HALAMAN MATERI & VISUALISASI
+           CSS KHUSUS HALAMAN MATERI (DIPERBARUI)
            ========================================= */
         .tujuan-list { list-style: none; padding: 0; margin: 0; }
-        .tujuan-list li { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; font-size: 16px; line-height: 1.5; font-weight: 600; }
-        .tujuan-list li .check-icon { color: var(--success); font-size: 20px; font-weight: 900; margin-top: 2px; }
+        .tujuan-list li { 
+            display: flex; align-items: flex-start; gap: 15px; 
+            margin-bottom: 18px; font-size: 16px; line-height: 1.6; font-weight: 700; color: var(--text-dark);
+        }
+        .tujuan-list li .check-icon { 
+            background: var(--green-success); color: white; border-radius: 50%;
+            width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+            font-size: 14px; flex-shrink: 0; margin-top: 3px;
+        }
 
-        /* Accordion */
-        .accordion-item { border: 2px solid var(--purple-border); border-radius: 15px; margin-bottom: 15px; background: var(--bg-card); overflow: hidden; }
-        .accordion-header { padding: 18px 20px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; color: var(--text-main); transition: background 0.3s; }
-        .accordion-header:hover { background: rgba(142, 148, 242, 0.05); }
-        .accordion-header .arrow { font-size: 12px; transition: transform 0.3s; color: var(--text-muted); }
+        /* ACCORDION (BUBBLE) - LEBIH LEGA & BERWARNA */
+        .accordion-item { 
+            border: 3px solid var(--purple-border); border-radius: 20px; 
+            margin-bottom: 25px; 
+            background: var(--bg-card); overflow: hidden; 
+            box-shadow: var(--shadow-3d); 
+            transition: transform 0.2s;
+        }
+        .accordion-item:hover { transform: translateY(-3px); }
+        
+        .accordion-header { 
+            padding: 22px 25px; cursor: pointer; display: flex; 
+            justify-content: space-between; align-items: center; 
+            font-weight: 900; font-size: 18px; color: var(--text-dark); 
+            background: #F3EFFF; 
+            transition: background 0.3s; 
+        }
+        .accordion-header:hover { background: #E5DDFE; }
+        
+        .accordion-header .arrow { 
+            font-size: 18px; transition: transform 0.3s; color: var(--primary-blue); font-weight: 900;
+        }
         .accordion-item.active .arrow { transform: rotate(90deg); }
-        .accordion-item.active .accordion-header { color: var(--primary); border-bottom: 2px dashed var(--purple-border); }
         
-        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out, padding 0.4s ease; padding: 0 20px; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
-        .accordion-item.active .accordion-content { max-height: 5000px; padding: 20px; }
-        
-        /* Styling Konten Dalam Accordion */
-        .acc-subjudul { color: var(--primary-blue); font-weight: 800; font-size: 16px; margin: 20px 0 10px 0; border-bottom: 1px dashed var(--purple-border); padding-bottom: 5px; }
-        .acc-list { padding-left: 20px; margin-bottom: 15px; }
-        .acc-list li { margin-bottom: 8px; }
-        .acc-box { background: rgba(156, 180, 217, 0.1); padding: 15px; border-radius: 12px; border-left: 4px solid var(--primary-blue); margin: 15px 0; color: var(--text-dark); }
-        .acc-rumus { display: block; text-align: center; font-family: monospace; font-size: 18px; font-weight: bold; background: rgba(0,0,0,0.05); padding: 10px; border-radius: 10px; margin: 10px 0; color: var(--text-dark); }
-
-        /* Tabel Umum */
-        .acc-table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 13px; }
-        .acc-table th, .acc-table td { padding: 10px; border: 1px solid var(--purple-border); text-align: left; }
-        .acc-table th { background: rgba(142, 148, 242, 0.1); font-weight: 800; color: var(--primary-blue); }
-
-        /* =========================================
-           VISUALISASI BARU (WARNA, LAKMUS, FOTO)
-           ========================================= */
-        
-        /* 1. Skala Warna pH Visual */
-        .ph-scale-visual {
-            display: flex; width: 100%; height: 40px; border-radius: 10px; overflow: hidden; margin: 15px 0; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        .accordion-content { 
+            max-height: 0; overflow: hidden; 
+            transition: max-height 0.5s ease-out, padding 0.4s ease; 
+            padding: 0 25px; color: var(--text-dark); font-size: 16px; line-height: 1.8; 
         }
-        .ph-scale-visual div {
-            flex: 1; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        .accordion-item.active .accordion-content { 
+            max-height: 5000px; padding: 25px; 
+            border-top: 3px dashed var(--purple-border);
         }
 
-        /* 2. Simulasi Kertas Lakmus */
-        .lakmus-container { display: flex; gap: 20px; justify-content: center; margin: 20px 0; flex-wrap: wrap; }
-        .lakmus-card {
-            background: white; border: 2px solid var(--border-color); border-radius: 15px; padding: 15px; text-align: center; width: 140px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        /* Sub-judul & Rumus di dalam materi */
+        .acc-subjudul { 
+            color: var(--primary-blue); font-weight: 900; font-size: 18px; 
+            margin: 30px 0 15px 0; padding-bottom: 8px;
+            border-bottom: 3px solid var(--purple-border);
         }
-        .kertas-lakmus {
-            width: 60px; height: 120px; margin: 0 auto 10px auto; border-radius: 5px;
+        .acc-list { padding-left: 20px; margin-bottom: 20px; }
+        .acc-list li { margin-bottom: 10px; }
+        .acc-rumus { 
+            display: block; text-align: center; font-family: monospace; font-size: 20px; 
+            font-weight: 900; background: rgba(108, 99, 255, 0.1); padding: 15px; 
+            border-radius: 12px; border: 2px dashed var(--primary-blue);
+            margin: 15px 0; color: var(--text-dark); 
+        }
+        .acc-box { 
+            background: #FFF4E5; padding: 20px; border-radius: 15px; 
+            border-left: 6px solid #F59E0B; margin: 20px 0; color: var(--text-dark); font-weight: 700;
+        }
+        .acc-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+        .acc-table th, .acc-table td { padding: 12px 15px; border: 2px solid var(--purple-border); text-align: left; }
+        .acc-table th { background: #F3EFFF; font-weight: 900; color: var(--text-dark); }
+
+        /* Visualisasi Skala pH */
+        .ph-scale-visual { display: flex; width: 100%; height: 45px; border-radius: 12px; overflow: hidden; margin: 15px 0; border: 3px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .ph-scale-visual div { flex: 1; display: flex; align-items: center; justify-content: center; color: white; font-weight: 900; font-size: 14px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+
+        /* Simulasi Kertas Lakmus */
+        .lakmus-container { display: flex; gap: 30px; justify-content: center; margin: 30px 0; flex-wrap: wrap; }
+        .lakmus-card { 
+            background: white; border: 3px solid var(--purple-border); border-radius: 20px; 
+            padding: 20px; text-align: center; width: 160px; box-shadow: var(--shadow-3d); 
+        }
+        .kertas-lakmus { 
+            width: 70px; height: 130px; margin: 0 auto 15px auto; border-radius: 8px; 
             transition: background-color 0.5s, transform 0.3s; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
             position: relative; overflow: hidden;
         }
-        /* Efek tekstur kertas */
-        .kertas-lakmus::after {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px);
-        }
+        .kertas-lakmus::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255,255,255,0.1) 2px, rgba(255,255,255,0.1) 4px); }
         .kertas-merah { background-color: #FF5252; }
         .kertas-biru { background-color: #448AFF; }
-        
-        /* Animasi hover untuk simulasi */
         .lakmus-card:hover .kertas-lakmus { transform: scale(1.05) rotate(2deg); }
-        .lakmus-card .label { font-weight: 800; font-size: 13px; color: var(--text-dark); }
-        .lakmus-card .desc { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
-
-        /* Tombol interaktif simulasi */
-        .btn-simulasi {
-            background: var(--primary-blue); color: white; border: none; padding: 8px 15px; border-radius: 10px; font-size: 12px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; font-family: 'Nunito';
+        .lakmus-card .label { font-weight: 900; font-size: 15px; color: var(--text-dark); }
+        .lakmus-card .desc { font-size: 13px; color: var(--text-light); margin-top: 8px; font-weight: 700; }
+        
+        .btn-simulasi { 
+            background: var(--primary-blue); color: white; border: none; padding: 10px 15px; 
+            border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 12px; width: 100%; 
+            box-shadow: 0 4px 0 #4338CA; transition: 0.1s; font-family: 'Nunito';
         }
-        .btn-simulasi:hover { background: #7A96C4; transform: scale(1.05); }
+        .btn-simulasi:active { transform: translateY(4px); box-shadow: none; }
 
-        /* 3. Card Foto Ilmuwan / Contoh Bahan */
-        .foto-container { display: flex; gap: 15px; flex-wrap: wrap; margin: 15px 0; justify-content: center; }
+        /* Foto Ilmuwan / Contoh Bahan */
+        .foto-container { display: flex; gap: 20px; flex-wrap: wrap; margin: 20px 0; justify-content: center; }
         .foto-card {
-            background: white; border-radius: 15px; padding: 10px; width: 130px; text-align: center; 
-            border: 1px solid var(--border-color); box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.2s;
+            background: white; border-radius: 20px; padding: 15px; width: 140px; text-align: center; 
+            border: 3px solid var(--purple-border); box-shadow: var(--shadow-3d); transition: transform 0.2s;
         }
         .foto-card:hover { transform: translateY(-5px); }
-        
-        /* Style untuk Gambar Asli */
-        .foto-img {
-            width: 100%; height: 100px; object-fit: cover; border-radius: 10px; margin-bottom: 8px;
-            background: #E0E0E0; /* Warna abu jika gambar gagal load */
-        }
-        
-        /* Style untuk Placeholder Emoji (Bahan) */
-        .foto-img-placeholder {
-            width: 100%; height: 90px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 30px; background: #F0F4F8; margin-bottom: 8px;
-        }
-        
-        .foto-card .judul { font-weight: 800; font-size: 13px; color: var(--text-dark); line-height: 1.2; }
-        .foto-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .foto-img { width: 100%; height: 110px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; background: #E0E0E0; }
+        .foto-img-placeholder { width: 100%; height: 100px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 35px; background: #F3EFFF; margin-bottom: 10px; }
+        .foto-card .judul { font-weight: 900; font-size: 14px; color: var(--text-dark); }
+        .foto-card .sub { font-size: 12px; color: var(--text-light); margin-top: 5px; font-weight: 700; }
 
-        /* Video Container Responsif */
-        .video-wrapper {
-            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
-            border-radius: 15px; margin-top: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        /* Video Container */
+        .video-wrapper { 
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; 
+            border-radius: 20px; margin-top: 30px; margin-bottom: 20px; /* Jarak lega */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 3px solid var(--purple-border); 
         }
-        .video-wrapper iframe {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
-        }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
     </style>
 </head>
 <body>
@@ -115,20 +131,22 @@
     <img src="assets/img/maskot-baru.png" alt="Maskot Labu" class="maskot" style="max-width: 150px; bottom: 10px; left: 20px; position: fixed; z-index: 100;">
 
     <header class="nav-header">
-        <div style="font-weight: 900; font-size: 20px; color: var(--primary);">🧪 Dapur Kimia</div>
+        <div style="font-weight: 900; font-size: 22px; color: var(--text-dark); display: flex; align-items: center; gap: 10px;">
+            <img src="assets/img/ikon-dapur.png" alt="Dapur Kimia" style="width: 35px; height: 35px; object-fit: contain;">
+            Dapur Kimia
+        </div>
         <nav class="nav-links">
             <a href="index.html">Beranda</a>
             <a href="materi.html" class="active">Materi</a>
             <a href="lab.html">Lab</a>
-            <!-- Menu Refleksi sudah dihapus total -->
         </nav>
     </header>
 
     <div class="container" style="max-width: 900px;">
         
         <!-- TUJUAN PEMBELAJARAN -->
-        <div class="card" style="border-color: var(--secondary);">
-            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">🎯 Tujuan Pembelajaran</h2>
+        <div class="card" style="background: #E0F2FE; border-color: #BAE6FD; box-shadow: 0 6px 0 #BAE6FD; margin-bottom: 35px;">
+            <h2 style="margin-top: 0; color: #0369A1; font-weight: 900; font-size: 24px; display: flex; align-items: center; gap: 10px;">🎯 Tujuan Pembelajaran</h2>
             <ul class="tujuan-list">
                 <li><span class="check-icon">✔</span> Membedakan sifat asam, basa, dan netral berdasarkan hasil uji indikator.</li>
                 <li><span class="check-icon">✔</span> Menghubungkan skala pH dengan konsentrasi ion H⁺ (pH = -log [H⁺]).</li>
@@ -139,8 +157,8 @@
         </div>
 
         <!-- MATERI SINGKAT (ACCORDION) -->
-        <div class="card">
-            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">📖 Materi Singkat</h2>
+        <div class="card" style="margin-bottom: 35px;">
+            <h2 style="margin-top: 0; color: var(--text-dark); font-weight: 900; font-size: 26px; display: flex; align-items: center; gap: 10px; margin-bottom: 25px;">📖 Materi Singkat</h2>
             
             <div class="accordion-container">
                 
@@ -153,7 +171,7 @@
                         <div class="acc-subjudul">A. Teori Arrhenius (1884)</div>
                         <div class="foto-container">
                             <div class="foto-card">
-                                <img src="assets/img/arrhenius.jpg" alt="Svante Arrhenius" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Arrhenius'">
+                                <img src="assets/img/arrhenius.jpg" alt="Svante Arrhenius" class="foto-img" onerror="this.src='https://via.placeholder.com/140x110?text=Foto+Arrhenius'">
                                 <div class="judul">Svante Arrhenius</div>
                                 <div class="sub">Ilmuwan Swedia</div>
                             </div>
@@ -169,12 +187,12 @@
                         <div class="acc-subjudul">B. Teori Bronsted-Lowry (1923)</div>
                         <div class="foto-container">
                             <div class="foto-card">
-                                <img src="assets/img/Bronsted.jpg" alt="Johannes Bronsted" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Bronsted'">
+                                <img src="assets/img/Bronsted.jpg" alt="Johannes Bronsted" class="foto-img" onerror="this.src='https://via.placeholder.com/140x110?text=Foto+Bronsted'">
                                 <div class="judul">Johannes Bronsted</div>
                                 <div class="sub">Ilmuwan Denmark</div>
                             </div>
                             <div class="foto-card">
-                                <img src="assets/img/Lowry.jpg" alt="Thomas Lowry" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Lowry'">
+                                <img src="assets/img/Lowry.jpg" alt="Thomas Lowry" class="foto-img" onerror="this.src='https://via.placeholder.com/140x110?text=Foto+Lowry'">
                                 <div class="judul">Thomas Lowry</div>
                                 <div class="sub">Ilmuwan Inggris</div>
                             </div>
@@ -188,7 +206,7 @@
                         <div class="acc-subjudul">C. Teori Lewis (1923)</div>
                         <div class="foto-container">
                             <div class="foto-card">
-                                <img src="assets/img/Gilbert Newton Lewis.jpg" alt="Gilbert N. Lewis" class="foto-img" onerror="this.src='https://via.placeholder.com/130x100?text=Foto+Lewis'">
+                                <img src="assets/img/Gilbert Newton Lewis.jpg" alt="Gilbert N. Lewis" class="foto-img" onerror="this.src='https://via.placeholder.com/140x110?text=Foto+Lewis'">
                                 <div class="judul">Gilbert N. Lewis</div>
                                 <div class="sub">Ilmuwan Amerika</div>
                             </div>
@@ -198,15 +216,7 @@
                             <li><b>Asam:</b> Zat yang menerima pasangan elektron.</li>
                             <li><b>Basa:</b> Zat yang memberikan pasangan elektron.</li>
                         </ul>
-
-                        <div class="acc-subjudul">D. Perbedaan Ketiga Teori</div>
-                        <table class="acc-table">
-                            <tr><th>Teori</th><th>Asam</th><th>Basa</th></tr>
-                            <tr><td>Arrhenius</td><td>Menghasilkan H⁺ dalam air</td><td>Menghasilkan OH⁻ dalam air</td></tr>
-                            <tr><td>Bronsted-Lowry</td><td>Donor proton</td><td>Penerima proton</td></tr>
-                            <tr><td>Lewis</td><td>Penerima pasangan elektron</td><td>Pemberi pasangan elektron</td></tr>
-                        </table>
-                        <div class="acc-box"><b>Kesimpulan:</b> Ketiga teori memiliki cara pandang berbeda. Arrhenius fokus pada ion dalam air, Bronsted-Lowry pada perpindahan proton, dan Lewis pada perpindahan pasangan elektron.</div>
+                        <div class="acc-box"><b>Kesimpulan:</b> Arrhenius fokus pada ion dalam air, Bronsted-Lowry pada perpindahan proton, dan Lewis pada perpindahan pasangan elektron.</div>
                     </div>
                 </div>
 
@@ -404,9 +414,10 @@
 
         <!-- VIDEO PENGANTAR -->
         <div class="card">
-            <h2 style="margin-top: 0; color: var(--primary); display: flex; align-items: center; gap: 10px;">🎬 Video Pengantar</h2>
-            <p style="font-size: 14px; color: var(--text-muted);">Tonton video singkat ini untuk memahami konsep dasar Asam & Basa sebelum masuk ke Lab Virtual.</p>
+            <h2 style="margin-top: 0; color: var(--text-dark); font-weight: 900; font-size: 24px; display: flex; align-items: center; gap: 10px;">🎬 Video Pengantar</h2>
+            <p style="font-size: 15px; color: var(--text-light); font-weight: 600; margin-bottom: 0;">Tonton video singkat ini untuk memahami konsep dasar Asam & Basa sebelum masuk ke Lab Virtual.</p>
             
+            <!-- Video diberi jarak lega -->
             <div class="video-wrapper">
                 <iframe 
                     src="https://www.youtube.com/embed/Mg6-HcYikVE" 
@@ -418,8 +429,8 @@
         </div>
 
         <!-- Tombol Lanjut ke Lab -->
-        <div style="text-align: center; margin-top: 40px; margin-bottom: 50px;">
-            <a href="lab.html" class="btn-primary" style="text-decoration: none; display: inline-block; padding: 15px 40px; font-size: 18px;">
+        <div style="text-align: center; margin-top: 50px; margin-bottom: 50px;">
+            <a href="lab.html" class="btn-primary" style="text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 16px 45px; font-size: 20px; border-radius: 25px;">
                 🔬 Masuk Lab Virtual
             </a>
         </div>
@@ -427,13 +438,11 @@
 
     <!-- Script Logika Accordion & Simulasi Lakmus -->
     <script>
-        // 1. Logika Accordion
         function toggleAccordion(header) {
             const item = header.parentElement;
             item.classList.toggle('active');
         }
 
-        // 2. Logika Simulasi Kertas Lakmus
         function ujiLakmusSimulasi(jenisKertas, jenisLarutan) {
             const kertas = document.getElementById(`kertas-${jenisKertas}-visual`);
             const desc = document.getElementById(`desc-${jenisKertas}`);

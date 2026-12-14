@@ -1,211 +1,181 @@
 // ==========================================
-// SISTEM KUIS ASAM BASA - LEVEL LANJUT (HOTS)
+// FILE TANTANGAN (DENGAN PENJELASAN / ALASAN)
 // ==========================================
 
-const soalTantangan = [
-  {
-    pertanyaan: "Sebanyak 100 mL larutan asam lemah HA (Ka = 10⁻⁵) memiliki pH = 3. Berapakah konsentrasi larutan HA tersebut?",
-    pilihan: ["0,01 M", "0,1 M", "1 M", "0,001 M"],
-    jawaban: 1, // Indeks 1 = pilihan b
-    pembahasan: "pH = 3 → [H⁺] = 10⁻³ M. Rumus asam lemah: [H⁺] = √(Ka × M). Maka 10⁻³ = √(10⁻⁵ × M). Dikuadratkan: 10⁻⁶ = 10⁻⁵ × M → M = 10⁻¹ M = 0,1 M."
-  },
-  {
-    pertanyaan: "Larutan penyangga dibuat dengan mencampurkan 50 mL CH₃COOH 0,2 M dengan 50 mL CH₃COONa 0,1 M. Jika Ka CH₃COOH = 10⁻⁵, berapakah pH larutan tersebut?",
-    pilihan: ["pH = 5", "pH = 6", "pH = 4", "pH = 5 - log 2"],
-    jawaban: 0, // Indeks 0 = pilihan a
-    pembahasan: "Gunakan rumus Buffer Asam: [H⁺] = Ka × (mol asam / mol basa konjugasi). Mol asam = 50 × 0,2 = 10 mmol. Mol basa konj = 50 × 0,1 = 5 mmol. [H⁺] = 10⁻⁵ × (10/5) = 2 × 10⁻⁵. pH = -log(2×10⁻⁵) = 5 - log 2. (Pilihan terdekat/umum adalah pH = 5, namun secara presisi adalah 5 - log 2). *Catatan: Jika opsi D tersedia, D adalah jawaban paling tepat, namun jika mengacu pada opsi A, nilai mendekati 5.*"
-  },
-  {
-    pertanyaan: "Titrasi 25 mL H₂SO₄ membutuhkan 50 mL NaOH 0,1 M untuk mencapai titik ekuivalen. Berapakah konsentrasi H₂SO₄ tersebut?",
-    pilihan: ["0,05 M", "0,10 M", "0,20 M", "0,25 M"],
-    jawaban: 1, // Indeks 1 = pilihan b
-    pembahasan: "Reaksi: H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O. Valensi H₂SO₄ = 2, NaOH = 1. Rumus: (V₁ × M₁ × valensi₁) = (V₂ × M₂ × valensi₂). 25 × M₁ × 2 = 50 × 0,1 × 1 → 50 M₁ = 5 → M₁ = 0,1 M."
-  },
-  {
-    pertanyaan: "Larutan garam NH₄Cl mengalami hidrolisis parsial. Jika Kb NH₄OH = 10⁻⁵ dan konsentrasi NH₄Cl = 0,1 M, maka sifat larutan dan pH-nya adalah...",
-    pilihan: ["Basa, pH = 11", "Asam, pH = 5", "Asam, pH = 9", "Netral, pH = 7"],
-    jawaban: 1, // Indeks 1 = pilihan b
-    pembahasan: "NH₄Cl berasal dari asam kuat (HCl) dan basa lemah (NH₄OH), sehingga bersifat ASAM. [H⁺] = √(Kw/Kb × M) = √(10⁻¹⁴/10⁻⁵ × 0,1) = √(10⁻⁹ × 10⁻¹) = √10⁻¹⁰ = 10⁻⁵. pH = 5."
-  },
-  {
-    pertanyaan: "Seorang siswa mencampurkan 100 mL HCl 0,1 M dengan 100 mL NaOH 0,1 M. Kemudian ke dalam campuran tersebut ditambahkan 1 tetes indikator fenolftalein (PP). Warna larutan yang terbentuk adalah...",
-    pilihan: ["Merah muda (pink)", "Bening/tidak berwarna", "Kuning", "Biru"],
-    jawaban: 1, // Indeks 1 = pilihan b
-    pembahasan: "Mol HCl = 100 × 0,1 = 10 mmol. Mol NaOH = 100 × 0,1 = 10 mmol. Karena mol sama, terjadi reaksi netralisasi sempurna membentuk garam NaCl (netral) dan air. pH larutan = 7. Indikator PP tidak berwarna pada pH < 8,3. Jadi larutan tetap bening/tidak berwarna."
-  }
+const bankSoal = [
+    { 
+        soal: "Manakah yang merupakan asam lemah?", 
+        opsi: ["HCl", "Cuka (asam asetat)", "NaOH"], 
+        jawaban: 1,
+        penjelasan: "HCl adalah asam kuat (terionisasi sempurna). NaOH adalah basa kuat. Cuka (CH₃COOH) adalah asam lemah karena hanya terionisasi sebagian dalam air."
+    },
+    { 
+        soal: "pH = 3. Berapa perkiraan [H⁺]?", 
+        opsi: ["10⁻³ M", "10³ M", "3 M"], 
+        jawaban: 0,
+        penjelasan: "Rumus pH adalah pH = -log [H⁺]. Jika pH = 3, maka -log [H⁺] = 3, sehingga [H⁺] = 10⁻³ M."
+    },
+    { 
+        soal: "Sakit maag diobati dengan antasida karena...", 
+        opsi: ["Antasida bersifat asam", "Antasida menetralkan asam lambung", "Antasida membunuh bakteri"], 
+        jawaban: 1,
+        penjelasan: "Asam lambung (HCl) berlebih menyebabkan maag. Antasida bersifat basa, sehingga dapat menetralkan asam lambung melalui reaksi netralisasi."
+    },
+    { 
+        soal: "Bahan dengan pH 2, 7, dan 10. Urutan dari paling asam ke paling basa:", 
+        opsi: ["pH 10 → 7 → 2", "pH 2 → 7 → 10", "pH 7 → 2 → 10"], 
+        jawaban: 1,
+        penjelasan: "Semakin kecil nilai pH, semakin asam sifatnya. Jadi urutan dari paling asam (pH 2) ke netral (7) lalu ke paling basa (10)."
+    },
+    { 
+        soal: "Lakmus biru dicelupkan ke larutan X. Lakmus tetap biru. Larutan X bersifat...", 
+        opsi: ["Asam", "Basa", "Netral"], 
+        jawaban: 1,
+        penjelasan: "Kertas lakmus biru akan berubah menjadi merah jika terkena asam. Karena tetap biru, larutan tersebut bersifat basa (atau netral)."
+    },
+    { 
+        soal: "Sifat larutan asam adalah...", 
+        opsi: ["Rasa pahit", "Licin di tangan", "Mengubah lakmus biru jadi merah"], 
+        jawaban: 2,
+        penjelasan: "Asam memiliki rasa masam (bukan pahit), tidak licin, dan sifat utamanya adalah mengubah warna kertas lakmus biru menjadi merah."
+    },
+    { 
+        soal: "Zat yang menghasilkan ion OH⁻ dalam air adalah...", 
+        opsi: ["Asam", "Basa", "Garam"], 
+        jawaban: 1,
+        penjelasan: "Menurut teori Arrhenius, basa adalah zat yang menghasilkan ion hidroksida (OH⁻) ketika dilarutkan dalam air."
+    },
+    { 
+        soal: "Urutkan dari paling ASAM: Kopi (pH 5), Lemon (pH 2), Air (pH 7).", 
+        opsi: ["Kopi, Lemon, Air", "Lemon, Kopi, Air", "Air, Kopi, Lemon"], 
+        jawaban: 1,
+        penjelasan: "Nilai pH menentukan tingkat keasaman. Lemon (pH 2) paling asam, disusul Kopi (pH 5), lalu Air (pH 7) yang netral."
+    },
+    { 
+        soal: "Manakah pasangan yang tepat?", 
+        opsi: ["Sabun = Asam", "Cuka = Basa", "Antasida = Basa"], 
+        jawaban: 2,
+        penjelasan: "Sabun bersifat basa. Cuka bersifat asam. Antasida bersifat basa karena digunakan untuk menetralkan asam lambung."
+    },
+    { 
+        soal: "Jika pH suatu larutan turun dari 7 ke 2, berarti larutan tersebut...", 
+        opsi: ["Semakin basa", "Semakin asam", "Tetap netral"], 
+        jawaban: 1,
+        penjelasan: "Penurunan nilai pH menunjukkan peningkatan konsentrasi ion H⁺. Semakin banyak ion H⁺, larutan semakin bersifat asam."
+    }
 ];
 
-let stateKuis = {
-  index: 0,
-  skor: 0,
-  timer: null,
-  waktu: 30, // Waktu ditambah jadi 30 detik karena soal hitungan
-  dijawab: false
-};
+let soalAktif = 0;
+let skorTantangan = 0;
 
-// ==========================================
-// FUNGSI UTAMA KUIS
-// ==========================================
-
-function mulaiKuisTantangan() {
-  clearInterval(stateKuis.timer); // 🔥 Tambahkan baris ini untuk matikan timer lama
-  
-  stateKuis = { index: 0, skor: 0, timer: null, waktu: 30, dijawab: false };
-  document.getElementById('skor-tantangan').textContent = '0';
-  renderSoal();
-}
-
-function renderSoal() {
-  const soal = soalTantangan[stateKuis.index];
-  const total = soalTantangan.length;
-
-  // Update UI Header & Progress
-  document.getElementById('nomor-soal').textContent = stateKuis.index + 1;
-  document.getElementById('progress-bar').style.width = ((stateKuis.index + 1) / total * 100) + '%';
-  
-  // Render Konten Soal
-  const konten = document.getElementById('konten-tantangan');
-  konten.innerHTML = `
-    <p style="font-size: 16px; font-weight: 700; line-height: 1.6; margin-bottom: 20px; color: var(--text-dark);">
-      ${stateKuis.index + 1}. ${soal.pertanyaan}
-    </p>
-    <div id="pilihan-tantangan" style="display: flex; flex-direction: column; gap: 12px;"></div>
-    <div id="feedback-tantangan" style="margin-top: 18px;"></div>
-  `;
-
-  // Render Pilihan Jawaban
-  const pilihanBox = document.getElementById('pilihan-tantangan');
-  soal.pilihan.forEach((teks, i) => {
-    const btn = document.createElement('button');
-    btn.innerHTML = `<span style="display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; background:var(--primary-blue); color:white; border-radius:50%; font-weight:800; margin-right:12px;">${String.fromCharCode(97+i)}</span> ${teks}`;
+function mulaiTantangan() {
+    soalAktif = 0;
+    skorTantangan = 0;
+    document.getElementById('skor-tantangan').innerText = skorTantangan;
     
-    // Styling disesuaikan dengan screenshot kamu
-    btn.style.cssText = `
-      padding: 14px 18px; border: 2px solid var(--purple-border); border-radius: 12px;
-      background: white; cursor: pointer; text-align: left; font-family: 'Nunito';
-      font-size: 14px; font-weight: 600; color: var(--text-dark); transition: 0.2s;
-      display: flex; align-items: center;
-    `;
-    
-    btn.onmouseover = () => { if (!stateKuis.dijawab) btn.style.borderColor = 'var(--primary-blue)'; };
-    btn.onmouseout = () => { if (!stateKuis.dijawab) btn.style.borderColor = 'var(--purple-border)'; };
-    btn.onclick = () => jawabSoal(i);
-    
-    pilihanBox.appendChild(btn);
-  });
-
-  stateKuis.dijawab = false;
-  mulaiTimer();
-}
-
-function mulaiTimer() {
-  clearInterval(stateKuis.timer);
-  stateKuis.waktu = 30;
-  document.getElementById('timer-tantangan').textContent = stateKuis.waktu;
-
-  stateKuis.timer = setInterval(() => {
-    stateKuis.waktu--;
-    document.getElementById('timer-tantangan').textContent = stateKuis.waktu;
-    if (stateKuis.waktu <= 0) {
-      clearInterval(stateKuis.timer);
-      jawabSoal(-1); // Waktu habis
+    // Sembunyikan timer (jika masih ada di HTML)
+    const timerElement = document.getElementById('timer-tantangan');
+    if(timerElement && timerElement.parentElement) {
+        timerElement.parentElement.style.display = 'none';
     }
-  }, 1000);
+
+    tampilkanSoal();
+}
+
+function tampilkanSoal() {
+    if (soalAktif >= bankSoal.length) { selesaiTantangan(); return; }
+
+    const soal = bankSoal[soalAktif];
+    document.getElementById('nomor-soal').innerText = soalAktif + 1;
+    document.getElementById('progress-bar').style.width = ((soalAktif + 1) / bankSoal.length * 100) + '%';
+    
+    const konten = document.getElementById('konten-tantangan');
+    konten.innerHTML = `
+        <h3 style="margin-bottom: 25px; font-size: 20px;">${soalAktif + 1}. ${soal.soal}</h3>
+        <div id="opsi-jawaban" style="display: flex; flex-direction: column; gap: 15px;"></div>
+        <div id="kotak-feedback" style="margin-top: 20px;"></div>
+    `;
+
+    const opsiContainer = document.getElementById('opsi-jawaban');
+    soal.opsi.forEach((teks, index) => {
+        const btn = document.createElement('button');
+        btn.className = "btn-opsi";
+        btn.style.cssText = `background: white; border: 2px solid var(--purple-border); padding: 15px 20px; border-radius: 15px; text-align: left; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; color: var(--text-dark); font-family: 'Nunito'; width: 100%;`;
+        btn.innerText = `${String.fromCharCode(97 + index)}) ${teks}`;
+        btn.onclick = () => jawabSoal(index);
+        opsiContainer.appendChild(btn);
+    });
 }
 
 function jawabSoal(indexPilihan) {
-  if (stateKuis.dijawab) return;
-  stateKuis.dijawab = true;
-  clearInterval(stateKuis.timer);
+    const soal = bankSoal[soalAktif];
+    const opsiButtons = document.querySelectorAll('#opsi-jawaban .btn-opsi');
+    const feedbackBox = document.getElementById('kotak-feedback');
 
-  const soal = soalTantangan[stateKuis.index];
-  const tombol = document.querySelectorAll('#pilihan-tantangan button');
-  const feedback = document.getElementById('feedback-tantangan');
+    // Matikan semua tombol agar tidak bisa diklik dua kali
+    opsiButtons.forEach(btn => btn.disabled = true);
 
-  // Evaluasi Jawaban
-  tombol.forEach((btn, i) => {
-    btn.disabled = true;
-    btn.style.cursor = 'default';
-    if (i === soal.jawaban) {
-      btn.style.borderColor = '#22c55e';
-      btn.style.background = '#dcfce7';
-      btn.style.color = '#166534';
-    } else if (i === indexPilihan) {
-      btn.style.borderColor = '#ef4444';
-      btn.style.background = '#fee2e2';
-      btn.style.color = '#991b1b';
+    let isBenar = (indexPilihan === soal.jawaban);
+
+    // Warnai tombol
+    opsiButtons.forEach((btn, i) => {
+        if (i === soal.jawaban) {
+            btn.style.background = '#E8F5E9'; // Hijau
+            btn.style.borderColor = '#4CAF50';
+            btn.style.color = '#2E7D32';
+        } else if (i === indexPilihan && !isBenar) {
+            btn.style.background = '#FFEBEE'; // Merah
+            btn.style.borderColor = '#F44336';
+            btn.style.color = '#C62828';
+        } else {
+            btn.style.opacity = '0.5';
+        }
+    });
+
+    // Update Skor
+    if (isBenar) {
+        skorTantangan += 10;
+        document.getElementById('skor-tantangan').innerText = skorTantangan;
     }
-  });
 
-  let pesan = '';
-  if (indexPilihan === soal.jawaban) {
-    stateKuis.skor += 20; // Poin ditambah jadi 20 per soal
-    document.getElementById('skor-tantangan').textContent = stateKuis.skor;
-    pesan = `<div style="background:#dcfce7; padding:14px; border-radius:12px; border-left:4px solid #22c55e; color:#166534;">
-      ✅ <b>Tepat Sekali!</b><br><span style="font-size:13px; line-height: 1.5; display:block; margin-top:5px;">${soal.pembahasan}</span>
-    </div>`;
-  } else if (indexPilihan === -1) {
-    pesan = `<div style="background:#fff3e0; padding:14px; border-radius:12px; border-left:4px solid #ff9800; color:#e65100;">
-      ⏰ <b>Waktu Habis!</b> Jawaban benar: <b>${String.fromCharCode(97 + soal.jawaban)})</b><br><span style="font-size:13px; line-height: 1.5; display:block; margin-top:5px;">${soal.pembahasan}</span>
-    </div>`;
-  } else {
-    pesan = `<div style="background:#fee2e2; padding:14px; border-radius:12px; border-left:4px solid #ef4444; color:#991b1b;">
-      ❌ <b>Kurang Tepat.</b> Jawaban benar: <b>${String.fromCharCode(97 + soal.jawaban)})</b><br><span style="font-size:13px; line-height: 1.5; display:block; margin-top:5px;">${soal.pembahasan}</span>
-    </div>`;
-  }
+    // Tampilkan Feedback & Penjelasan
+    let judulFeedback = isBenar ? "✅ Jawaban Benar!" : "❌ Jawaban Salah!";
+    let warnaJudul = isBenar ? "#2E7D32" : "#C62828";
 
-  // Tombol Lanjut
-  pesan += `<div style="text-align: right; margin-top: 15px;">
-    <button onclick="lanjutSoal()" style="padding:12px 24px; border:none; border-radius:12px; background:var(--primary-blue); color:white; font-weight:800; cursor:pointer; font-family:'Nunito'; font-size:14px;">
-      ${stateKuis.index === soalTantangan.length - 1 ? 'Selesai & Lihat Hasil 🏁' : 'Soal Berikutnya →'}
-    </button>
-  </div>`;
-  
-  feedback.innerHTML = pesan;
+    feedbackBox.innerHTML = `
+        <div style="background: #F8F9FA; padding: 20px; border-radius: 15px; border: 1px solid #E0E0E0; text-align: left;">
+            <h4 style="color: ${warnaJudul}; margin-top: 0; font-size: 18px;">${judulFeedback}</h4>
+            <p style="color: #555; font-size: 14px; margin-bottom: 15px;">
+                Jawaban yang benar adalah: <b>${String.fromCharCode(97 + soal.jawaban)}) ${soal.opsi[soal.jawaban]}</b>
+            </p>
+            
+            <!-- KOTAK PENJELASAN ALASAN -->
+            <div style="background: #E3F2FD; border-left: 4px solid #1976D2; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <p style="margin: 0; color: #1565C0; font-size: 14px; line-height: 1.5;">
+                    <b>Alasan:</b> ${soal.penjelasan}
+                </p>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="lanjutSoal()" class="btn-primary" style="padding: 12px 30px; font-size: 16px;">Soal Selanjutnya ➡️</button>
+            </div>
+        </div>
+    `;
 }
 
 function lanjutSoal() {
-  stateKuis.index++;
-  if (stateKuis.index < soalTantangan.length) {
-    renderSoal();
-  } else {
-    selesaiKuis();
-  }
+    soalAktif++;
+    tampilkanSoal();
 }
 
-function selesaiKuis() {
-  clearInterval(stateKuis.timer);
-  const maxSkor = soalTantangan.length * 20;
-  const persen = Math.round((stateKuis.skor / maxSkor) * 100);
-
-  let predikat = 'Terus Belajar! 📖';
-  let emoji = '📚';
-  if (persen === 100) { predikat = 'Sempurna! Master Asam Basa!'; emoji = '🏆'; }
-  else if (persen >= 80) { predikat = 'Luar Biasa! Ahli Kimia!'; emoji = '🥇'; }
-  else if (persen >= 60) { predikat = 'Bagus! Pemahamanmu Kuat.'; emoji = '🥈'; }
-
-  document.getElementById('konten-tantangan').innerHTML = `
-    <div style="text-align:center; padding: 20px 0;">
-      <div style="font-size: 70px; margin-bottom: 10px;">${emoji}</div>
-      <h2 style="color: var(--primary-blue); margin-bottom: 5px;">Kuis Selesai!</h2>
-      <p style="color: var(--text-light); font-weight: 600; margin-bottom: 20px;">${predikat}</p>
-      
-      <div style="font-size: 48px; font-weight: 900; color: var(--primary-blue); margin: 15px 0;">
-        ${stateKuis.skor} <span style="font-size: 24px; color: var(--text-light);">/ ${maxSkor}</span>
-      </div>
-      
-      <button onclick="mulaiKuisTantangan()" style="padding:14px 30px; border:none; border-radius:12px; background:var(--primary-blue); color:white; font-weight:800; cursor:pointer; font-family:'Nunito'; font-size:15px; margin-top: 20px; box-shadow: 0 4px 15px rgba(156, 180, 217, 0.4);">
-        🔄 Coba Lagi
-      </button>
-    </div>
-  `;
+function selesaiTantangan() {
+    const konten = document.getElementById('konten-tantangan');
+    konten.innerHTML = `
+        <div style="text-align: center; padding: 40px 0;">
+            <h2 style="color: var(--primary-blue); font-size: 32px;">🏆 Tantangan Selesai!</h2>
+            <p style="font-size: 20px; font-weight: bold;">Skor Akhir Kamu: <span style="color: var(--success);">${skorTantangan}</span> / 100</p>
+            <button class="btn-primary" style="margin-top: 20px;" onclick="mulaiTantangan()">🔄 Main Lagi</button>
+        </div>
+    `;
+    document.getElementById('progress-bar').style.width = '100%';
 }
-
-// ==========================================
-// INISIALISASI SAAT TAB DIBUKA
-// ==========================================
-document.addEventListener("DOMContentLoaded", () => {
-  // Memastikan kuis otomatis mulai saat elemen pertama kali dimuat
-  // Jika di lab.html kamu kuis baru jalan saat tombol diklik, panggil mulaiKuisTantangan() di fungsi switchMode.
-  mulaiKuisTantangan();
-});

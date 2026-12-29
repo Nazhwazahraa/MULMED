@@ -179,3 +179,16 @@ function selesaiTantangan() {
     `;
     document.getElementById('progress-bar').style.width = '100%';
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderBahan();
+    tampilkanInfoKonsentrasi();
+    setupEasterEgg();
+
+    // Tantangan langsung terbuka
+    const tabTantangan = document.getElementById('tab-tantangan');
+
+    if (tabTantangan) {
+        tabTantangan.disabled = false;
+    }
+});
